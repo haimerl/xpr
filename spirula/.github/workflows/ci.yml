@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the C selftest
+        run: make test
+      - name: One curve end to end
+        run: ./spirula rank 389a1 X=20000
+      - name: Run the browser app's selftest in Node (same math, no browser)
+        run: |
+          node -e '
+            const s = require("fs").readFileSync("spirula.html", "utf8");
+            const m = s.match(/<script id="core">([\s\S]*?)<\/script>/);
+            eval(m[1] + "; var r = selftest(); console.log(\"spirula.html selftest \" + r.ok + \"/\" + r.n); if (r.ok !== r.n) { console.log(r.lines.join(\"\\n\")); process.exit(1); }");
+          '
+      - name: Figures still draw from the committed data
+        run: make figures && git diff --exit-code figures/

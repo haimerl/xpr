@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en" data-theme="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>spirula · prime walk</title>
+<meta name="description" content="Birch and Swinnerton-Dyer's experiment, rerun in your browser: an elliptic curve's prime walk climbs at a slope equal to its rank.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M16 16a2 2 0 0 1 4 0a4 4 0 0 1-8 0a6 6 0 0 1 12 0a8 8 0 0 1-16 0a10 10 0 0 1 20 0' fill='none' stroke='%23ffb000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+  spirula.html - the prime walk of an elliptic curve, one file, offline, no libraries.
+  Count points mod every prime p, multiply N_p/p, plot log of the product against log log X:
+  the line climbs at a slope equal to the rank (Birch and Swinnerton-Dyer, 1960s). With the
+  conductor it also finds the root number, the analytic rank, L^(r)(E,1), and checks Goldfeld's
+  sqrt(2) in the constant. URL options and keys are listed in the help (F1).
+  Agents: ?out=text prints a TSV report; window.spirula.{run, report, selftest} are scriptable.
+-->
+<style>
+:root,[data-theme]{
+  --bg:#000;--panel:#000;--fg:#ffb000;--dim:#b88300;--mute:#5c4300;--accent:#ffd27a;--frame:#7a5600;
+  --grid:#2a1f00;--axis:#594100;--glow:0 0 6px rgba(255,176,0,.35);--scan:.12;--err:#ff7070;
+  --radius:0;--shadow:3px 3px 0 var(--mute);
+  --font:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:dark}
+[data-theme=green]{--fg:#33ff66;--dim:#22b84a;--mute:#0d4d1f;--accent:#a6ffbd;--frame:#167a33;--grid:#06260f;--axis:#0f4d22;--glow:0 0 6px rgba(51,255,102,.35)}
+[data-theme=teal]{--fg:#3fe0d0;--dim:#2aa89d;--mute:#0f4a45;--accent:#a8f7f0;--frame:#1d6f68;--grid:#052421;--axis:#0e423e;--glow:0 0 7px rgba(63,224,208,.4)}
+[data-theme=white]{--fg:#e8e8e8;--dim:#a0a0a0;--mute:#3a3a3a;--accent:#fff;--frame:#5a5a5a;--grid:#1c1c1c;--axis:#3d3d3d;--glow:none;--scan:0}
+[data-theme=paper]{--bg:#f4efe3;--panel:#fbf8f0;--fg:#2b2620;--dim:#635b4f;--mute:#cfc6b4;--accent:#000;--frame:#8c8270;--grid:#e6dfce;--axis:#b5ab96;--glow:none;--scan:0;--err:#b00020;--shadow:3px 3px 0 #cfc6b4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 var(--font)}
+body{display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,var(--scan)) 2px 3px)}
+header,.bar,.fkeys,.frame>.cap,#legend{user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:baseline;gap:1.2ch;padding:8px 12px 2px;flex-wrap:wrap}
+h1{font-size:clamp(16px,2.4vw,21px);margin:0;letter-spacing:.25em;text-shadow:var(--glow);font-weight:700}
+.sub{color:var(--dim)}
+#status{margin-left:auto;color:var(--dim);min-height:1.45em}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;padding:6px 12px 10px;align-items:center}
+.fld{display:flex;align-items:center;gap:6px;color:var(--dim)}
+button,select,input{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--frame);border-radius:var(--radius);padding:6px 10px;min-height:36px;touch-action:manipulation}
+select{max-width:min(46ch,70vw)}
+button{box-shadow:var(--shadow);cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mute)}
+button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700}
+button[disabled]{opacity:.45;cursor:default}
+.seg{display:flex}.seg button{box-shadow:none}.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (pointer:coarse){button,select,input{min-height:44px;padding:8px 12px}}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:12px 12px 12px}
+.frame{position:relative;border:3px double var(--frame);padding:14px 10px 10px}
+.frame>.cap{position:absolute;top:-.85em;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 1ch;color:var(--dim);white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#chartbox{flex:1 0 auto;min-height:max(280px,46dvh);display:flex;flex-direction:column}
+#legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+.lg{display:flex;align-items:center;gap:6px;min-height:32px}
+.key{width:18px;border-top:2px solid;display:inline-block;flex:none}
+.lg .nm{color:var(--fg)}.lg .st{color:var(--dim)}
+.lg button{min-height:30px;min-width:30px;padding:0 6px;box-shadow:none;border-color:var(--mute)}
+@media (pointer:coarse){.lg button{min-height:40px;min-width:40px}}
+#plot{position:relative;flex:1;min-height:200px}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--frame);padding:6px 9px;display:none;z-index:3;white-space:nowrap}
+#tip .h{color:var(--dim);margin-bottom:3px}#tip .r{display:flex;align-items:center;gap:7px}#tip b{color:var(--fg)}#tip span.l{color:var(--dim)}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;color:var(--dim);padding:12px}
+#empty[hidden]{display:none}
+#tablebox{flex:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th{color:var(--dim);font-weight:400}
+td:first-child,th:first-child{text-align:left}
+td .key{margin-right:7px;vertical-align:middle}
+td.err{color:var(--err);text-align:left;white-space:normal}
+.fkeys{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--frame);flex:none}
+.fkeys::-webkit-scrollbar{display:none}
+.fkeys button{flex:none;box-shadow:none;border-color:var(--mute)}
+.fkeys b{color:var(--accent);margin-right:.6ch;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:40;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+.ov.on{display:flex}
+.box{background:var(--bg);border:3px double var(--frame);width:min(760px,100%);max-height:100%;overflow:auto;padding:18px 16px 16px;position:relative}
+.box h2{margin:0 0 10px;font-size:15px;letter-spacing:.12em;text-shadow:var(--glow)}
+.box h3{margin:14px 0 4px;font-size:13px;color:var(--accent)}
+.box p,.box li{color:var(--fg);max-width:75ch}.box .dim{color:var(--dim)}
+.box ul{padding-left:2.2ch;margin:6px 0}
+.box .x{position:absolute;top:8px;right:8px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+.grid5 label{display:flex;flex-direction:column;gap:4px;color:var(--dim)}
+.grid5 input{width:100%}
+.msg{min-height:1.4em;color:var(--err)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+.sw button{background:var(--bg);color:var(--fg);border:3px double var(--frame);box-shadow:none;text-align:left;padding:10px;min-height:64px}
+.sw button[aria-pressed=true]{outline:2px solid var(--fg)}
+.sw small{display:block;color:var(--dim)}
+pre{white-space:pre-wrap;word-break:break-word;margin:0}
+#testOut{max-height:52vh;overflow:auto;border:1px solid var(--mute);padding:8px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--bg);border:1px solid var(--fg);padding:8px 12px;display:none;z-index:45;gap:12px;align-items:center;max-width:94vw}
+.toast.on{display:flex}
+body.agent>*{display:none!important}body.agent>pre#out{display:block!important;padding:12px}
+@media (max-width:560px),(max-height:500px){.sub{display:none}.lt,.lt2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lg .st{display:none}#chartbox{min-height:max(240px,46dvh)}}
+@media (max-width:560px){.f1{flex:1 1 100%}.f1 select{flex:1;max-width:none;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SPIRULA</h1><span class="sub">the prime walk of an elliptic curve · slope → rank</span>
+  <span id="status" role="status" aria-live="polite"></span>
+</header>
+<div class="bar" role="toolbar" aria-label="Controls">
+  <label class="fld f1"><span class="lt">Curve</span> <select id="pick"></select></label>
+  <button id="add" class="primary" title="Add the chosen curve (F3)">Add<span class="lt2"> curve</span></button>
+  <label class="fld"><span class="lt">Primes</span> <select id="xsel">
+    <option value="20000">p ≤ 20,000</option><option value="50000" selected>p ≤ 50,000</option><option value="100000">p ≤ 100,000</option>
+    <option value="200000">p ≤ 200,000</option><option value="500000">p ≤ 500,000</option></select></label>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vWalk" aria-pressed="true" title="Walk view (F4)">Walk</button><button id="vNag" aria-pressed="false" title="Nagao view (F4)">Nagao</button>
+  </div>
+  <button id="resume" hidden>Resume</button>
+</div>
+<main>
+  <section id="chartbox" class="frame" aria-label="Chart"><span class="cap" id="cap"></span>
+    <div id="legend"></div>
+    <div id="plot">
+      <canvas id="cv" tabindex="0" aria-label="Chart. Arrow keys move the crosshair; values also appear in the results table."></canvas>
+      <div id="tip" role="tooltip"></div>
+      <div id="empty" hidden><span>No curves on the chart. Pick one above and press Add curve.</span><button id="loadDefault">Load ranks 0–3</button></div>
+    </div>
+  </section>
+  <section id="tablebox" class="frame" aria-label="Results"><span class="cap">results</span><div class="scroll"><table id="tbl"></table></div></section>
+</main>
+<nav class="fkeys" aria-label="Keys">
+  <button data-k="help"><b>F1</b>Help</button><button data-k="curve"><b>F2</b>Curve</button><button data-k="add"><b>F3</b>Add</button>
+  <button data-k="view"><b>F4</b>View</button><button data-k="theme"><b>T</b>Theme</button><button data-k="copy"><b>Y</b>Copy report</button>
+  <button data-k="csv"><b>S</b>Save CSV</button><button data-k="clear"><b>X</b>Clear</button><button data-k="test"><b>K</b>Selftest</button>
+  <button data-k="esc"><b>Esc</b>Back</button>
+</nav>
+<div class="ov" id="ovHelp" role="dialog" aria-modal="true" aria-labelledby="hHelp"><div class="box">
+  <button class="x" data-close aria-label="Close help">Esc ✕</button>
+  <h2 id="hHelp">SPIRULA · HELP</h2>
+  <p>Count the points of an elliptic curve E modulo every prime p, multiply the ratios Nₚ/p, and plot the logarithm against log log X. Birch and Swinnerton-Dyer did this on Cambridge's EDSAC-2 around 1960 and saw the lines climb at a slope equal to the <b>rank</b>, the number of independent rational points. That observation became the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize Problems. Everything here runs on your device.</p>
+  <h3>Reading it</h3>
+  <ul>
+    <li><b>Walk</b>: log ∏<sub>p≤X</sub> Nₚ/p against log log X. The slope tends to the rank.</li>
+    <li><b>Nagao</b>: Σ<sub>p≤X</sub> aₚ log p / p against log X. The slope tends to ½ − rank.</li>
+    <li><b>Results</b>: fitted slopes; then, when the conductor N is known, the root number w, the analytic rank r and L⁽ʳ⁾(E,1), plus two constants. <b>√2 check</b> should sit near 1.414 (Goldfeld's theorem). <b>natural</b> repeats it with the prime-square Euler terms kept only for p ≤ √X, and should sit near 1: the √2 is an artifact of cutting the product at p ≤ X.</li>
+  </ul>
+  <h3>Keys</h3>
+  <p>F1, h or ? help · F2 or c pick a curve · F3 or a add it · F4 or v switch view · t theme · y copy report · s save CSV · x clear · k selftest · ← → move the crosshair on the chart · Esc close a panel or stop counting.</p>
+  <h3>URL options</h3>
+  <p><code>c=389a1</code> or <code>c=a1,a2,a3,a4,a6</code> or <code>c=a1,a2,a3,a4,a6:N</code> (repeat c for more curves) · <code>X=20000…500000</code> · <code>view=walk|nagao</code> · <code>theme=amber|green|teal|white|paper</code> · <code>out=text</code> (a plain TSV report for agents) · <code>selftest=1</code>. The address bar always holds the current setup, so a bookmark brings it back.</p>
+  <h3>Limits</h3>
+  <p class="dim">These are numerical experiments, not proofs. Analytic ranks come from deciding that computed derivatives are zero. Counting to 500,000 takes about 40 seconds per curve on a laptop. The record curves have conductors far too large for L-values, so they get the walk only, and at this many primes their slopes read about 25 to 29: log log X moves very slowly.</p>
+</div></div>
+<div class="ov" id="ovCustom" role="dialog" aria-modal="true" aria-labelledby="hCustom"><div class="box">
+  <button class="x" data-close aria-label="Close">Esc ✕</button>
+  <h2 id="hCustom">ADD YOUR OWN CURVE</h2>
+  <p class="dim">A minimal model y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆, with integers of any size. LMFDB lists the minimal model and conductor of every curve it knows.</p>
+  <div class="grid5">
+    <label>a₁<input id="ca1" inputmode="text" autocomplete="off" spellcheck="false" value="0"></label>
+    <label>a₂<input id="ca2" inputmode="text" autocomplete="off" spellcheck="false" value="0"></label>
+    <label>a₃<input id="ca3" inputmode="text" autocomplete="off" spellcheck="false" value="1"></label>
+    <label>a₄<input id="ca4" inputmode="text" autocomplete="off" spellcheck="false" value="-7"></label>
+    <label>a₆<input id="ca6" inputmode="text" autocomplete="off" spellcheck="false" value="6"></label>
+  </div>
+  <div class="grid5">
+    <label>Conductor N (optional, needed for L-values)<input id="cN" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 5077"></label>
+    <label>Name (optional)<input id="cName" autocomplete="off" spellcheck="false" placeholder="my curve"></label>
+  </div>
+  <div class="msg" id="cMsg" role="alert"></div>
+  <div class="row"><button class="primary" id="cGo">Add this curve</button><button data-close>Cancel</button></div>
+</div></div>
+<div class="ov" id="ovTheme" role="dialog" aria-modal="true" aria-labelledby="hTheme"><div class="box">
+  <button class="x" data-close aria-label="Close">Esc ✕</button>
+  <h2 id="hTheme">THEME</h2>
+  <p class="dim">← → flips through them live.</p>
+  <div class="sw" id="swatches"></div>
+</div></div>
+<div class="ov" id="ovTest" role="dialog" aria-modal="true" aria-labelledby="hTest"><div class="box">
+  <button class="x" data-close aria-label="Close">Esc ✕</button>
+  <h2 id="hTest">SELFTEST</h2>
+  <p id="testSum" class="dim">Running…</p>
+  <pre id="testOut"></pre>
+</div></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" hidden>Undo</button></div>
+<script id="core">
+"use strict";
+/* core: point counting, the walk, fits and L-series. No DOM. It runs in the page and,
+   copied into a Blob, in a Web Worker so counting never blocks the interface. */
+var PRESETS = [
+  {id: "11a1", a: ["0", "-1", "1", "-10", "-20"], N: "11", rank: 0, note: "smallest conductor of rank 0"},
+  {id: "37a1", a: ["0", "0", "1", "-1", "0"], N: "37", rank: 1, note: "smallest conductor of rank 1"},
+  {id: "389a1", a: ["0", "1", "1", "-2", "0"], N: "389", rank: 2, note: "smallest conductor of rank 2"},
+  {id: "5077a1", a: ["0", "0", "1", "-7", "6"], N: "5077", rank: 3, note: "smallest conductor of rank 3"},
+  {id: "234446a1", a: ["1", "-1", "0", "-79", "289"], N: "234446", rank: 4, note: "smallest known conductor of rank 4"},
+  {id: "19047851a1", a: ["0", "0", "1", "-79", "342"], N: "19047851", rank: 5, note: "smallest known conductor of rank 5"},
+  {id: "5187563742a1", a: ["1", "1", "0", "-2582", "48720"], N: "5187563742", rank: 6, note: "smallest known conductor of rank 6"},
+  {id: "elkies28", a: ["1", "-1", "1", "-20067762415575526585033208209338542750930230312178956502",
+    "34481611795030556467032985690390720374855944359319180361266008296291939448732243429"], N: null, rank: 28,
+    note: "Elkies 2006, rank 28 under GRH"},
+  {id: "ek29", a: ["1", "0", "0", "-27006183241630922218434652145297453784768054621836357954737385",
+    "55258058551342376475736699591118191821521067032535079608372404779149413277716173425636721497"], N: null, rank: 29,
+    note: "rank 29 under GRH"},
+  {id: "jain31", a: ["1", "0", "0", "-39404268000900982457292816039978170606307632627450684342785",
+    "2997223020358184102418272927836805009460400569254235987488402348399480349577137103225097"], N: null, rank: 31,
+    note: "rank at least 31"},
+  {id: "ekl32", a: ["1", "0", "0", "-28623928991398919165500467001947502452240040593445344054331428726899413",
+    "1636638097022027963025086119463360482368875730889253334875693440181143871885452358966522018914326964558817"], N: null, rank: 32,
+    note: "rank 32 assuming BSD and GRH"}
+];
+var EULER_GAMMA = 0.5772156649015329;
+
+/* integers of any size, reduced mod p from 7-digit chunks (r*1e7 + chunk stays exact below 2^53) */
+function chunks(s) {
+  s = String(s).trim();
+  var neg = false;
+  if (s[0] === "-" || s[0] === "+") { neg = s[0] === "-"; s = s.slice(1); }
+  var parts = [], i = s.length % 7 || 7;
+  parts.push(+s.slice(0, i));
+  for (; i < s.length; i += 7) parts.push(+s.slice(i, i + 7));
+  return {neg: neg, parts: parts};
+}
+function cmod(c, p) {
+  var r = 0, P = c.parts;
+  for (var i = 0; i < P.length; i++) r = (r * 1e7 + P[i]) % p;
+  return c.neg ? (p - r) % p : r;
+}
+function sieve(n) {
+  var c = new Uint8Array(n + 1), out = [];
+  for (var i = 2; i <= n; i++) { if (c[i]) continue; out.push(i); for (var j = i * i; j <= n; j += i) c[j] = 1; }
+  return Int32Array.from(out);
+}
+function idxLE(P, x, hi) {                               /* last index with P[k] <= x, -1 if none */
+  var lo = 0, k = -1;
+  while (lo <= hi) { var m = (lo + hi) >> 1; if (P[m] <= x) { k = m; lo = m + 1; } else hi = m - 1; }
+  return k;
+}
+/* a_p for one prime. Completing the square, (2y + a1x + a3)^2 = 4x^3 + b2x^2 + 2b4x + b6, so for
+   p >= 5, a_p = -sum_x chi(cubic); the cubic is walked by finite differences (adds only).
+   p = 2, 3 are counted directly. out[0] = a_p, out[1] = 1 if p divides the discriminant. */
+function apPrime(C, p, chi, out) {
+  var a1 = cmod(C[0], p), a2 = cmod(C[1], p), a3 = cmod(C[2], p), a4 = cmod(C[3], p), a6 = cmod(C[4], p);
+  var b2 = (a1 * a1 + 4 * a2) % p, b4 = (2 * a4 + a1 * a3) % p, b6 = (a3 * a3 + 4 * a6) % p;
+  var b8 = (a1 * a1 % p) * a6 % p;
+  b8 = (b8 + (4 * a2 % p) * a6) % p;
+  b8 = (b8 + p - (a1 * a3 % p) * a4 % p) % p;
+  b8 = (b8 + (a2 * a3 % p) * a3) % p;
+  b8 = (b8 + p - a4 * a4 % p) % p;
+  var D = (p - (b2 * b2 % p) * b8 % p) % p;
+  D = (D + p - 8 * ((b4 * b4 % p) * b4 % p) % p) % p;
+  D = (D + p - 27 * (b6 * b6 % p) % p) % p;
+  D = (D + 9 * ((b2 * b4 % p) * b6 % p)) % p;
+  out[1] = D === 0 ? 1 : 0;
+  if (p < 5) {
+    var cnt = 1;
+    for (var x0 = 0; x0 < p; x0++)
+      for (var y0 = 0; y0 < p; y0++)
+        if ((y0 * y0 + a1 * x0 * y0 + a3 * y0) % p === (x0 * x0 * x0 + a2 * x0 * x0 + a4 * x0 + a6) % p) cnt++;
+    out[0] = p + 1 - cnt;
+    return;
+  }
+  out[0] = -legendreSum(p | 0, b6 | 0, (4 + b2 + 2 * b4) % p | 0, (24 + 2 * b2) % p | 0, chi);
+}
+/* the hot loop, kept small and int32-only so the JIT compiles it tightly */
+function legendreSum(p, f, d1, d2, chi) {
+  chi.fill(-1, 0, p); chi[0] = 0;
+  for (var y = 1, sq = 0, h = (p - 1) >> 1; y <= h; y = y + 1 | 0) { sq = sq + 2 * y - 1 | 0; if (sq >= p) sq = sq - p | 0; chi[sq] = 1; }
+  var d3 = 24 % p | 0, s = 0;
+  for (var x = 0; x < p; x = x + 1 | 0) {
+    s = s + chi[f] | 0;
+    f = f + d1 | 0; if (f >= p) f = f - p | 0;
+    d1 = d1 + d2 | 0; if (d1 >= p) d1 = d1 - p | 0;
+    d2 = d2 + d3 | 0; if (d2 >= p) d2 = d2 - p | 0;
+  }
+  return s;
+}
+function slope(xs, ys) {
+  var n = xs.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (var i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i]; }
+  return (n * sxy - sx * sy) / (n * sxx - sx * sx);
+}
+function fact(n) { var f = 1; for (var i = 2; i <= n; i++) f *= i; return f; }
+var GL = (function (n) {                                 /* Gauss-Legendre nodes on [-1, 1] */
+  var x = new Float64Array(n), w = new Float64Array(n);
+  for (var i = 0; i < n; i++) {
+    var z = Math.cos(Math.PI * (i + 0.75) / (n + 0.5)), z1, pp, it = 0;
+    do {
+      var p1 = 1, p2 = 0;
+      for (var j = 1; j <= n; j++) { var p3 = p2; p2 = p1; p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j; }
+      pp = n * (z * p1 - p2) / (z * z - 1); z1 = z; z = z1 - p1 / pp;
+    } while (Math.abs(z - z1) > 1e-15 && ++it < 100);
+    x[i] = z; w[i] = 2 / ((1 - z * z) * pp * pp);
+  }
+  return {x: x, w: w};
+})(64);
+/* G_r(x) = 1/(r-1)! int_0^inf u^(r-1) exp(-x e^u) du, Cremona's kernel for L^(r)(E,1) */
+function Gr(r, x) {
+  var U = Math.log(60 / x), s = 0;
+  if (U <= 0) return 0;
+  for (var i = 0; i < GL.x.length; i++) { var u = (GL.x[i] + 1) * 0.5 * U; s += GL.w[i] * Math.pow(u, r - 1) * Math.exp(-x * Math.exp(u)); }
+  return s * 0.5 * U / fact(r - 1);
+}
+function Lderiv(an, M, N, r) {                           /* valid when the root number is (-1)^r */
+  var s = 0, c = 2 * Math.PI / Math.sqrt(N);
+  for (var n = 1; n <= M; n++) if (an[n] !== 0) s += an[n] / n * (r === 0 ? Math.exp(-c * n) : Gr(r, c * n));
+  return 2 * fact(r) * s;
+}
+function Phi(an, M, N, t) {                              /* Phi(1/t) = w t^2 Phi(t) */
+  var s = 0, c = 2 * Math.PI * t / Math.sqrt(N);
+  for (var n = 1; n <= M; n++) if (an[n] !== 0) s += an[n] * Math.exp(-c * n);
+  return s;
+}
+function anTable(P, apv, bv, M) {
+  var spf = new Int32Array(M + 1), a = new Float64Array(M + 1);
+  for (var i = 0; i < P.length && P[i] <= M; i++) for (var j = P[i]; j <= M; j += P[i]) if (!spf[j]) spf[j] = P[i];
+  a[1] = 1;
+  for (var n = 2; n <= M; n++) {
+    var p = spf[n], m = n, k = 0;
+    while (m % p === 0) { m /= p; k++; }
+    if (m > 1) a[n] = a[n / m] * a[m];
+    else if (k === 1) a[n] = apv[p];
+    else if (bv[p]) a[n] = a[n / p] * apv[p];
+    else a[n] = apv[p] * a[n / p] - p * a[n / p / p];
+  }
+  return a;
+}
+/* One curve: walk, fits, and (given N) root number, analytic rank, L^(r)(1), Goldfeld's constant.
+   onp(fraction, walkSamples, nagaoSamples, phase) reports progress. Throws on a singular model
+   or a conductor that fails the functional equation. */
+function compute(spec, X, onp) {
+  var C = spec.a.map(chunks), N = spec.N ? +spec.N : 0;
+  var M = N >= 11 ? Math.floor(7.2 * Math.sqrt(N)) + 10 : 0;
+  if (M > 650000) M = 0;
+  var Xall = Math.max(X, M, 1000), P = sieve(Xall), np = P.length, nX = idxLE(P, X, np - 1) + 1;
+  var ap = new Int32Array(np), bad = new Uint8Array(np), out = [0, 0], chi = new Int8Array(Xall + 1);
+  var lp = new Float64Array(nX), ng = new Float64Array(nX), s2 = new Float64Array(nX);
+  var walk = {t: [], x: [], y: [], yn: []}, nag = {lx: [], x: [], y: []};
+  var L = 0, S = 0, T = 0, nbad = 0, badList = [], last = 0, i1000 = idxLE(P, 1000, np - 1);
+  var tmax = Math.log(Math.log(X)), lmax = Math.log(X), tN = 1, thrT = Math.exp(Math.E), lN = 1, thrL = Math.E;
+  function nat(i) { var j = idxLE(P, Math.sqrt(P[i]), i); return lp[i] + s2[i] - (j >= 0 ? s2[j] : 0); }
+  function sampleTo(lim, i) {                            /* grid points with threshold < lim take prime index i */
+    while (thrT < lim && tN <= tmax + 1e-9) {
+      if (i >= 0) { walk.t.push(tN); walk.x.push(P[i]); walk.y.push(lp[i]); walk.yn.push(nat(i)); }
+      tN = Math.round(tN * 100 + 1) / 100; thrT = Math.exp(Math.exp(tN));
+    }
+    while (thrL < lim && lN <= lmax + 1e-9) {
+      if (i >= 0) { nag.lx.push(lN); nag.x.push(P[i]); nag.y.push(ng[i]); }
+      lN = Math.round(lN * 100 + 5) / 100; thrL = Math.exp(lN);
+    }
+  }
+  for (var i = 0; i < np; i++) {
+    var p = P[i];
+    apPrime(C, p, chi, out); ap[i] = out[0]; bad[i] = out[1];
+    if (i === i1000) {
+      for (var k = 0; k <= i && bad[k]; k++);
+      if (k > i) throw new Error("singular model: the discriminant is 0. Check the coefficients.");
+    }
+    if (i < nX) {
+      sampleTo(p, i - 1);
+      var A = ap[i];
+      if (bad[i]) { nbad++; if (badList.length < 6) badList.push(p); }
+      L += Math.log((bad[i] ? p - A : p + 1 - A) / p);   /* #E_ns(F_p)/p, the inverse local factor at s = 1 */
+      S += A * Math.log(p) / p;
+      if (!bad[i]) T += (A * A / (2 * p) - 1) / p;        /* cos(2 theta_p) / p, the prime-square term */
+      lp[i] = L; ng[i] = S; s2[i] = T;
+    }
+    if (onp && (i & 255) === 0) { var now = Date.now(); if (now - last > 90) { last = now; onp(p / Xall * (p / Xall), walk, nag, "counting"); } }
+  }
+  sampleTo(X + 0.5, nX - 1);
+  var xs = [], ys = [], t, l;
+  for (t = 1.8; t <= tmax + 1e-9; t = Math.round(t * 100 + 1) / 100) { xs.push(t); ys.push(lp[idxLE(P, Math.exp(Math.exp(t)), nX - 1)]); }
+  var res = {X: X, nprimes: nX, nbad: nbad, badList: badList, walk: walk, nag: nag, slope: slope(xs, ys), haveL: false,
+             Lnote: N ? (M ? "" : "conductor too large for L-values here") : "no conductor given"};
+  xs = []; ys = [];
+  for (l = 6; l <= lmax + 1e-9; l = Math.round(l * 100 + 5) / 100) { xs.push(l); ys.push(ng[idxLE(P, Math.exp(l), nX - 1)]); }
+  res.nagaoRank = 0.5 - slope(xs, ys);
+  if (M) {
+    if (onp) onp(1, walk, nag, "L-values");
+    var apv = new Int32Array(M + 1), bv = new Uint8Array(M + 1);
+    for (var q = 0; q < np && P[q] <= M; q++) { apv[P[q]] = ap[q]; bv[P[q]] = bad[q]; }
+    var an = anTable(P, apv, bv, M), t0 = 1.1, ph = Phi(an, M, N, t0);
+    if (Math.abs(ph) < 1e-6) { t0 = 1.3; ph = Phi(an, M, N, t0); }
+    var w = Phi(an, M, N, 1 / t0) / (t0 * t0 * ph);
+    if (!(Math.abs(Math.abs(w) - 1) < 1e-6))
+      throw new Error("N = " + spec.N + " fails the functional equation (w = " + w.toFixed(4) + "). Check the conductor.");
+    res.w = w > 0 ? 1 : -1;
+    for (var r = res.w > 0 ? 0 : 1; r <= 24; r += 2) {
+      var v = Lderiv(an, M, N, r);
+      if (Math.abs(v) > 1e-6) { res.arank = r; res.Lr = v; break; }
+    }
+    if (res.arank != null) {
+      var kf = fact(res.arank) * Math.exp(res.arank * EULER_GAMMA), g = 0, h = 0, c = 0;
+      for (var j = 0; j < nX; j++) {
+        if (P[j] < X / 100) continue;
+        var llp = Math.log(Math.log(P[j]));
+        g += lp[j] - res.arank * llp; h += nat(j) - res.arank * llp; c++;
+      }
+      res.gratio = Math.exp(g / c) * res.Lr / kf;
+      res.nratio = Math.exp(h / c) * res.Lr / kf;
+      res.haveL = true;
+    }
+  }
+  return res;
+}
+function presetById(id) { for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i]; return null; }
+/* Proof travels with the code: known a_p, L-values, ranks and the two constants. */
+function selftest() {
+  var lines = [], ok = 0, n = 0, out = [0, 0], chi = new Int8Array(64);
+  function check(name, pass, got, want) { n++; if (pass) ok++; lines.push((pass ? "ok  " : "FAIL") + "  " + name + "  got " + got + "  want " + want); }
+  var P = [2, 3, 5, 7, 11, 13, 17, 19], W = {"11a1": [-2, -1, 1, -2, 1, 4, -2, 0], "37a1": [-2, -3, -2, -1, -5, -2, 0, 0]};
+  for (var id in W) {
+    var C = presetById(id).a.map(chunks);
+    for (var k = 0; k < 8; k++) { apPrime(C, P[k], chi, out); check("a_" + P[k] + "(" + id + ")", out[0] === W[id][k], out[0], W[id][k]); }
+  }
+  var K = [["11a1", 0, 1, 0.2538418608559107], ["37a1", 1, -1, 0.3059997738340523], ["389a1", 2, 1, 1.518633000576853], ["5077a1", 3, -1, 10.39109940071573]];
+  for (var i = 0; i < K.length; i++) {
+    var id2 = K[i][0], r = K[i][1], R = compute(presetById(id2), 20000);
+    check("root number(" + id2 + ")", R.w === K[i][2], R.w, K[i][2]);
+    check("analytic rank(" + id2 + ")", R.arank === r, R.arank, r);
+    check("L^(" + r + ")(" + id2 + ",1)", Math.abs(R.Lr / K[i][3] - 1) < 1e-8, R.Lr, K[i][3]);
+    check("walk slope(" + id2 + ") near rank", Math.abs(R.slope - r) < 0.35, R.slope.toFixed(3), r);
+    check("goldfeld ratio(" + id2 + ") near sqrt 2", Math.abs(R.gratio - Math.SQRT2) < 0.08, R.gratio.toFixed(4), "1.4142");
+    check("natural ratio(" + id2 + ") near 1", Math.abs(R.nratio - 1) < 0.08, R.nratio.toFixed(4), 1);
+  }
+  var E = compute(presetById("elkies28"), 20000);
+  check("nagao rank(elkies28) > 20", E.nagaoRank > 20, E.nagaoRank.toFixed(2), "28");
+  var refused = function (spec) { try { compute(spec, 5000); return false; } catch (e) { return true; } };
+  check("singular model refused", refused({a: ["0", "0", "0", "0", "0"], N: null}), "refused", "refused");
+  check("wrong conductor refused", refused({a: presetById("11a1").a, N: "13"}), "refused", "refused");
+  return {ok: ok, n: n, lines: lines};
+}
+</script>
+<script id="app">
+"use strict";
+(function () {
+var $ = function (s) { return document.querySelector(s); };
+var THEMES = [{id: "amber", name: "Amber", note: "phosphor monitor"}, {id: "green", name: "Green", note: "P1 phosphor"},
+  {id: "teal", name: "VFD", note: "vacuum fluorescent"}, {id: "white", name: "OLED", note: "neutral on black"},
+  {id: "paper", name: "Paper", note: "printout, light"}];
+/* categorical palette, fixed order, checked for color-vision deficiency on black and on white */
+var DARK = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
+var LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+var DEFAULT_SET = ["11a1", "37a1", "389a1", "5077a1"], XDEF = 50000, XS = [20000, 50000, 100000, 200000, 500000], MAXS = 8;
+/* inside a sandboxed frame (an artifact viewer, an embed) downloads are refused, so CSV is copied instead */
+var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+var S = {series: [], X: XDEF, view: "walk", theme: "amber", cross: -1, key: 1, agent: false, undo: null};
+
+/* ---------- curves ---------- */
+function isInt(s) { return /^[+-]?\d{1,400}$/.test(s); }
+function disc(co) {                                      /* exact discriminant, BigInt */
+  if (typeof BigInt === "undefined") return 1;
+  var a = co.map(function (c) { return BigInt(c); }), a1 = a[0], a2 = a[1], a3 = a[2], a4 = a[3], a6 = a[4];
+  var b2 = a1 * a1 + 4n * a2, b4 = 2n * a4 + a1 * a3, b6 = a3 * a3 + 4n * a6;
+  var b8 = a1 * a1 * a6 + 4n * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4;
+  return -b2 * b2 * b8 - 8n * b4 * b4 * b4 - 27n * b6 * b6 + 9n * b2 * b4 * b6;
+}
+function parseSpec(str) {
+  str = String(str || "").trim();
+  var pr = presetById(str);
+  if (pr) return {label: pr.id, a: pr.a.slice(), N: pr.N, rank: pr.rank, note: pr.note, src: pr.id};
+  var parts = str.split(":"), co = parts[0].split(",").map(function (c) { return c.trim().replace(/^\+/, ""); });
+  var N = (parts[1] || "").trim() || null, name = (parts[2] || "").trim().slice(0, 32) || null;
+  if (co.length !== 5 || !co.every(isInt)) throw new Error("Use a built-in label, or five integers a1,a2,a3,a4,a6.");
+  if (N !== null && !/^[1-9]\d{0,29}$/.test(N)) throw new Error("The conductor N must be a positive whole number.");
+  co = co.map(function (c) { var neg = c[0] === "-", d = c.replace(/^-/, "").replace(/^0+(?=\d)/, ""); return (neg && d !== "0" ? "-" : "") + d; });
+  if (String(disc(co)) === "0") throw new Error("That curve is singular: its discriminant is 0.");
+  var short = co.join(","), label = name || (short.length > 26 ? "[" + short.slice(0, 24) + "…]" : "[" + short + "]");
+  return {label: label, a: co, N: N, rank: null, note: "your curve", src: short + (N || name ? ":" + (N || "") : "") + (name ? ":" + name.replace(/:/g, " ") : "")};
+}
+function byKey(k) { for (var i = 0; i < S.series.length; i++) if (S.series[i].key === k) return S.series[i]; return null; }
+function freeSlot() { for (var k = 0; k < MAXS; k++) if (!S.series.some(function (s) { return s.slot === k; })) return k; return -1; }
+function addCurve(str, quiet) {
+  var sp;
+  try { sp = parseSpec(str); } catch (e) { if (!quiet) toast(e.message); return false; }
+  if (S.series.some(function (s) { return s.src === sp.src; })) { if (!quiet) toast(sp.label + " is already on the chart."); return false; }
+  var slot = freeSlot();
+  if (slot < 0) { if (!quiet) toast("Up to " + MAXS + " curves at once. Remove one first."); return false; }
+  S.series.push({key: S.key++, label: sp.label, spec: {a: sp.a, N: sp.N}, rank: sp.rank, note: sp.note, src: sp.src, slot: slot,
+                 status: "queued", f: 0, phase: "", res: null, walk: null, nag: null, err: ""});
+  afterChange(); pump();
+  return true;
+}
+function removeCurve(key) {
+  var s = byKey(key);
+  if (!s) return;
+  var at = S.series.indexOf(s), snap = {s: s, at: at};
+  if (job === s) restartWorker();
+  S.series.splice(at, 1);
+  afterChange(); pump();
+  S.undo = function () { if (S.series.length < MAXS && freeSlot() >= 0) { if (S.series.some(function (x) { return x.slot === snap.s.slot; })) snap.s.slot = freeSlot(); S.series.splice(Math.min(snap.at, S.series.length), 0, snap.s); if (snap.s.status !== "done" && snap.s.status !== "error") snap.s.status = "queued"; afterChange(); pump(); } };
+  toast("Removed " + s.label + ".", true);
+}
+function afterChange() { writeURL(); savePrefs(); renderLegend(); renderTable(); status(); dirty(); }
+
+/* ---------- counting: one Web Worker, one curve at a time ---------- */
+var worker = null, job = null, useWorker = true;
+function makeWorker() {
+  try {
+    var src = $("#core").textContent + "\n;onmessage=function(e){var d=e.data;try{var r=compute(d.spec,d.X,function(f,w,n,ph){" +
+      "postMessage({id:d.id,type:'p',f:f,walk:w,nag:n,phase:ph})});postMessage({id:d.id,type:'done',res:r})}catch(err){" +
+      "postMessage({id:d.id,type:'err',msg:String(err&&err.message||err)})}};";
+    worker = new Worker(URL.createObjectURL(new Blob([src], {type: "text/javascript"})));
+    worker.onmessage = onWorker;
+    worker.onerror = function (e) { e.preventDefault(); useWorker = false; worker = null; if (job) { var s = job; job = null; s.status = "queued"; pump(); } };
+  } catch (e) { useWorker = false; worker = null; }
+}
+function restartWorker() { if (worker) worker.terminate(); worker = null; job = null; makeWorker(); }
+function pump() {
+  if (job) return;
+  var s = null;
+  for (var i = 0; i < S.series.length; i++) if (S.series[i].status === "queued") { s = S.series[i]; break; }
+  if (!s) { status(); maybeAgent(); return; }
+  job = s; s.status = "running"; s.f = 0; s.phase = "counting";
+  var msg = {id: s.key, spec: s.spec, X: S.X};
+  if (useWorker && worker) worker.postMessage(msg);
+  else setTimeout(function () { try { finish(s, compute(s.spec, S.X, null)); } catch (e) { fail(s, e.message); } }, 40);
+  status(); renderLegend();
+}
+function onWorker(e) {
+  var d = e.data, s = byKey(d.id);
+  if (!s || s !== job) return;
+  if (d.type === "p") { s.f = d.f; s.phase = d.phase; s.walk = d.walk; s.nag = d.nag; dirty(); status(); renderLegendStatus(s); }
+  else if (d.type === "done") finish(s, d.res);
+  else fail(s, d.msg);
+}
+function finish(s, r) { s.res = r; s.walk = r.walk; s.nag = r.nag; s.status = "done"; s.f = 1; job = null; renderLegend(); renderTable(); dirty(); pump(); }
+function fail(s, msg) { s.status = "error"; s.err = msg; job = null; renderLegend(); renderTable(); dirty(); pump(); }
+function stopAll() {
+  if (!job) return false;
+  var s = job;
+  restartWorker();
+  s.status = "stopped"; s.walk = null; s.nag = null;
+  S.series.forEach(function (x) { if (x.status === "queued") x.status = "stopped"; });
+  $("#resume").hidden = false;
+  afterChange(); toast("Stopped. Press Resume to carry on.");
+  return true;
+}
+function resume() { S.series.forEach(function (x) { if (x.status === "stopped") x.status = "queued"; }); $("#resume").hidden = true; afterChange(); pump(); }
+function setX(x) {
+  x = +x; if (XS.indexOf(x) < 0 || x === S.X) return;
+  S.X = x; $("#xsel").value = String(x);
+  if (job) restartWorker();
+  S.series.forEach(function (s) { s.status = "queued"; s.res = s.walk = s.nag = null; s.err = ""; s.f = 0; });
+  S.cross = -1; afterChange(); pump();
+}
+
+/* ---------- status, title ---------- */
+function fmtN(n) { return Number(n).toLocaleString("en-US"); }
+function fx(v, d) { var t = v.toFixed(d); return /^-0(\.0+)?$/.test(t) ? t.slice(1) : t; }   /* no "-0.00" */
+function status() {
+  var t;
+  if (job) t = (job.phase === "L-values" ? "L-values for " + job.label : "counting " + job.label + " · " + Math.min(99, Math.floor(job.f * 100)) + "%");
+  else if (S.series.some(function (s) { return s.status === "stopped"; })) t = "stopped";
+  else t = S.series.length + (S.series.length === 1 ? " curve" : " curves") + " · primes to " + fmtN(S.X);
+  $("#status").textContent = t;
+  document.title = "spirula · " + t;
+  $("#cap").textContent = S.view === "walk" ? "log ∏ Nₚ/p  against  log log X" : "Σ aₚ log p / p  against  log X";
+  $("#empty").hidden = S.series.length > 0;
+  $("#vWalk").setAttribute("aria-pressed", S.view === "walk"); $("#vNag").setAttribute("aria-pressed", S.view === "nagao");
+}
+/* ---------- chart: canvas, one axis, thin lines, crosshair that reads every curve ---------- */
+var cv = $("#cv"), ctx = cv.getContext("2d"), need = false, geo = null;
+function dirty() { if (!need) { need = true; requestAnimationFrame(draw); } }
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function pal() { return S.theme === "paper" ? LIGHT : DARK; }
+function niceTicks(a, b, n) {
+  if (a === b) { a -= 1; b += 1; }
+  var raw = (b - a) / Math.max(1, n), mag = Math.pow(10, Math.floor(Math.log10(raw))), st = mag;
+  [1, 2, 2.5, 5, 10].some(function (m) { st = m * mag; return st >= raw; });
+  var t = [], v = Math.floor(a / st) * st;
+  for (; v <= b + st * 0.999; v += st) t.push(+v.toFixed(10));
+  return t;
+}
+function compact(x) { return x < 1000 ? String(Math.round(x)) : x < 1e6 ? Math.round(x / 1000) + "k" : (x / 1e6).toFixed(1) + "M"; }
+function series() {
+  var w = S.view === "walk";
+  return S.series.filter(function (s) { return s.walk; }).map(function (s) {
+    return {s: s, xs: w ? s.walk.t : s.nag.lx, ys: w ? s.walk.y : s.nag.y, ps: w ? s.walk.x : s.nag.x};
+  });
+}
+function draw() {
+  need = false;
+  var box = $("#plot"), w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (w < 20 || h < 20) return;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  var grid = cssv("--grid"), axis = cssv("--axis"), dim = cssv("--dim"), fg = cssv("--fg"), bg = cssv("--bg"), P = pal();
+  var walkView = S.view === "walk", D = series(), small = w < 560;
+  var x0 = 1, x1 = walkView ? Math.log(Math.log(S.X)) : Math.log(S.X), y0 = Infinity, y1 = -Infinity;
+  D.forEach(function (d) { d.ys.forEach(function (y) { if (y < y0) y0 = y; if (y > y1) y1 = y; }); });
+  if (!isFinite(y0)) { y0 = walkView ? 0 : -10; y1 = walkView ? 8 : 4; }
+  var tk = niceTicks(y0, y1, Math.max(3, Math.floor(h / 56)));
+  y0 = tk[0]; y1 = tk[tk.length - 1];
+  var L = small ? 40 : 52, R = small ? 58 : 104, T = 8, B = walkView ? 40 : 34;
+  geo = {L: L, R: R, T: T, B: B, w: w, h: h, x0: x0, x1: x1, y0: y0, y1: y1};
+  var px = function (x) { return L + (x - x0) / (x1 - x0) * (w - L - R); }, py = function (y) { return T + (y1 - y) / (y1 - y0) * (h - T - B); };
+  ctx.font = (small ? 10 : 11) + "px " + cssv("--font"); ctx.lineWidth = 1; ctx.textBaseline = "middle";
+  tk.forEach(function (y) {
+    ctx.strokeStyle = Math.abs(y) < 1e-9 ? axis : grid;
+    ctx.beginPath(); ctx.moveTo(L, Math.round(py(y)) + 0.5); ctx.lineTo(w - R, Math.round(py(y)) + 0.5); ctx.stroke();
+    ctx.fillStyle = dim; ctx.textAlign = "right"; ctx.fillText(String(+y.toFixed(3)), L - 6, py(y));
+  });
+  ctx.strokeStyle = axis; ctx.beginPath(); ctx.moveTo(L, h - B + 0.5); ctx.lineTo(w - R, h - B + 0.5); ctx.stroke();
+  ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = dim;
+  var stp = walkView ? (small ? 0.4 : 0.2) : (small ? 4 : 2);
+  for (var x = walkView ? 1 : 2; x <= x1 + 1e-9; x = +(x + stp).toFixed(2)) {
+    ctx.fillText(walkView ? x.toFixed(1) : String(x), px(x), h - B + 6);
+    if (walkView) ctx.fillText("X≈" + compact(Math.exp(Math.exp(x))), px(x), h - B + 20);
+  }
+  ctx.textAlign = "right"; ctx.fillText(walkView ? "log log X" : "log X", w - 4, h - B + 6);
+  ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.lineWidth = 2;
+  D.forEach(function (d) {
+    if (!d.xs.length) return;
+    ctx.strokeStyle = P[d.s.slot]; ctx.beginPath();
+    for (var i = 0; i < d.xs.length; i++) { var X = px(d.xs[i]), Y = py(d.ys[i]); if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+    ctx.stroke();
+  });
+  var ends = D.filter(function (d) { return d.xs.length && d.s.status === "done"; }).map(function (d) {
+    return {d: d, y: py(d.ys[d.ys.length - 1]), x: px(d.xs[d.xs.length - 1])};
+  }).sort(function (a, b) { return a.y - b.y; });
+  ctx.font = (small ? 10 : 11) + "px " + cssv("--font"); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = fg;
+  var lastY = -1e9;
+  ends.forEach(function (e) {                            /* end labels, skipped when they would collide */
+    if (e.y - lastY < 13) return;
+    lastY = e.y;
+    var r = e.d.s.res, txt = small ? e.d.s.label.slice(0, 7) : e.d.s.label.slice(0, 12) + (r ? "  " + fx(walkView ? r.slope : r.nagaoRank, 2) : "");
+    ctx.fillText(txt, e.x + 6, e.y);
+  });
+  if (S.cross >= 0 && D.length) {
+    var ref = D.reduce(function (a, d) { return d.xs.length > a.xs.length ? d : a; }, D[0]);
+    if (S.cross >= ref.xs.length) S.cross = ref.xs.length - 1;
+    var cx = px(ref.xs[S.cross]);
+    ctx.strokeStyle = dim; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(Math.round(cx) + 0.5, T); ctx.lineTo(Math.round(cx) + 0.5, h - B); ctx.stroke();
+    D.forEach(function (d) {
+      if (S.cross >= d.ys.length) return;
+      ctx.beginPath(); ctx.arc(cx, py(d.ys[S.cross]), 4.5, 0, 7);
+      ctx.fillStyle = P[d.s.slot]; ctx.strokeStyle = bg; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+    });
+    showTip(ref, cx);
+  } else $("#tip").style.display = "none";
+}
+function showTip(ref, cx) {
+  var tip = $("#tip"), walkView = S.view === "walk", i = S.cross;
+  tip.textContent = "";
+  var hd = document.createElement("div"); hd.className = "h";
+  hd.textContent = (walkView ? "log log X = " + ref.xs[i].toFixed(2) : "log X = " + ref.xs[i].toFixed(2)) + " · p ≤ " + fmtN(ref.ps[i]);
+  tip.appendChild(hd);
+  series().forEach(function (d) {
+    if (i >= d.ys.length) return;
+    var row = document.createElement("div"), k = document.createElement("span"), b = document.createElement("b"), l = document.createElement("span");
+    row.className = "r"; k.className = "key"; k.style.borderColor = pal()[d.s.slot]; l.className = "l";
+    b.textContent = d.ys[i].toFixed(3); l.textContent = d.s.label;
+    row.appendChild(k); row.appendChild(b); row.appendChild(l); tip.appendChild(row);
+  });
+  tip.style.display = "block";
+  var bw = tip.offsetWidth, bh = tip.offsetHeight, left = cx + 14;
+  if (left + bw > geo.w - 4) left = cx - bw - 14;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top = Math.max(4, Math.min(geo.h - bh - 4, geo.T + 6)) + "px";
+}
+function crossAt(offX) {
+  var D = series();
+  if (!D.length || !geo) return;
+  var ref = D.reduce(function (a, d) { return d.xs.length > a.xs.length ? d : a; }, D[0]);
+  var x = geo.x0 + (offX - geo.L) / (geo.w - geo.L - geo.R) * (geo.x1 - geo.x0), best = 0, bd = Infinity;
+  for (var i = 0; i < ref.xs.length; i++) { var dd = Math.abs(ref.xs[i] - x); if (dd < bd) { bd = dd; best = i; } }
+  S.cross = best; dirty();
+}
+function hideCross() { S.cross = -1; dirty(); }
+cv.addEventListener("pointerdown", function (e) { try { cv.setPointerCapture(e.pointerId); } catch (x) {} crossAt(e.offsetX); });
+cv.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.buttons) crossAt(e.offsetX); });
+cv.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideCross(); });
+cv.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+cv.addEventListener("keydown", function (e) {
+  var D = series(); if (!D.length) return;
+  var n = D.reduce(function (a, d) { return Math.max(a, d.xs.length); }, 0), c = S.cross < 0 ? n - 1 : S.cross;
+  if (e.key === "ArrowLeft") c = Math.max(0, c - 1); else if (e.key === "ArrowRight") c = Math.min(n - 1, c + 1);
+  else if (e.key === "Home") c = 0; else if (e.key === "End") c = n - 1; else return;
+  e.preventDefault(); S.cross = c; dirty();
+});
+cv.addEventListener("blur", function () { if (S.cross >= 0 && !cv.matches(":hover")) hideCross(); });
+if (window.ResizeObserver) new ResizeObserver(function () { dirty(); }).observe($("#plot")); else window.addEventListener("resize", dirty);
+
+/* ---------- legend and table (text goes in with textContent) ---------- */
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function statusText(s) {
+  if (s.status === "queued") return "waiting";
+  if (s.status === "running") return s.phase === "L-values" ? "L-values…" : Math.min(99, Math.floor(s.f * 100)) + "%";
+  if (s.status === "stopped") return "stopped";
+  if (s.status === "error") return "error";
+  return S.view === "walk" ? "slope " + fx(s.res.slope, 2) : "rank≈" + fx(s.res.nagaoRank, 2);
+}
+function renderLegend() {
+  var lg = $("#legend"); lg.textContent = "";
+  S.series.forEach(function (s) {
+    var d = el("div", "lg"), k = el("span", "key"), x = el("button", null, "✕");
+    d.id = "lg" + s.key; k.style.borderColor = pal()[s.slot];
+    x.setAttribute("aria-label", "Remove " + s.label); x.title = "Remove " + s.label;
+    x.addEventListener("click", function () { removeCurve(s.key); });
+    d.appendChild(k); d.appendChild(el("span", "nm", s.label)); d.appendChild(el("span", "st", statusText(s))); d.appendChild(x);
+    d.title = s.note;
+    lg.appendChild(d);
+  });
+}
+function renderLegendStatus(s) { var d = $("#lg" + s.key); if (d) d.querySelector(".st").textContent = statusText(s); }
+var COLS = ["curve", "N", "rank", "walk slope", "Nagao rank", "w", "analytic rank", "L⁽ʳ⁾(E,1)", "√2 check", "natural"];
+function cells(s) {
+  var r = s.res, L = r && r.haveL, f = function (v, d) { return v == null ? "–" : fx(v, d); };
+  return [s.spec.N || "–", s.rank == null ? "–" : String(s.rank),
+    r ? f(r.slope, 2) : "…", r ? f(r.nagaoRank, 2) : "…", L ? (r.w > 0 ? "+1" : "−1") : "–", L ? String(r.arank) : "–",
+    L ? Number(r.Lr.toPrecision(7)).toString() : (r ? r.Lnote : "…"), L ? r.gratio.toFixed(3) : "–", L ? r.nratio.toFixed(3) : "–"];
+}
+function renderTable() {
+  var t = $("#tbl"); t.textContent = "";
+  var hr = el("tr");
+  COLS.forEach(function (c) { hr.appendChild(el("th", null, c)); });
+  var th = el("thead"); th.appendChild(hr); t.appendChild(th);
+  var tb = el("tbody");
+  S.series.forEach(function (s) {
+    var tr = el("tr"), td = el("td"), k = el("span", "key");
+    k.style.borderColor = pal()[s.slot]; td.appendChild(k); td.appendChild(document.createTextNode(s.label)); td.title = s.note; tr.appendChild(td);
+    if (s.status === "error") { var e = el("td", "err", s.err); e.colSpan = COLS.length - 1; tr.appendChild(e); }
+    else cells(s).forEach(function (c) { tr.appendChild(el("td", null, c)); });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+/* ---------- overlays, toast ---------- */
+var lastFocus = null;
+function openOv(id) {
+  closeOv(); lastFocus = document.activeElement;
+  var o = $(id); o.classList.add("on");
+  var f = o.querySelector("input,button.primary,button[aria-pressed=true],button"); if (f) f.focus();
+}
+function closeOv() {
+  var o = document.querySelector(".ov.on"); if (!o) return false;
+  o.classList.remove("on"); if (lastFocus && lastFocus.focus) lastFocus.focus();
+  return true;
+}
+document.querySelectorAll(".ov").forEach(function (o) {
+  o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-close]")) closeOv(); });
+});
+var tt = 0;
+function toast(msg, undo) {
+  $("#toastMsg").textContent = msg; $("#toastUndo").hidden = !undo; if (!undo) S.undo = null;
+  $("#toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { $("#toast").classList.remove("on"); S.undo = null; }, undo ? 6000 : 3500);
+}
+$("#toastUndo").addEventListener("click", function () { var u = S.undo; S.undo = null; $("#toast").classList.remove("on"); if (u) u(); });
+
+/* ---------- custom curve ---------- */
+function customAdd() {
+  var co = ["#ca1", "#ca2", "#ca3", "#ca4", "#ca6"].map(function (i) { return $(i).value.trim(); });
+  var N = $("#cN").value.trim(), name = $("#cName").value.trim().replace(/:/g, " ");
+  var bad = co.findIndex(function (c) { return !/^[+-]?\d{1,400}$/.test(c); });
+  if (bad >= 0) { $("#cMsg").textContent = "a" + [1, 2, 3, 4, 6][bad] + " must be a whole number, like -7 or 342."; $(["#ca1", "#ca2", "#ca3", "#ca4", "#ca6"][bad]).focus(); return; }
+  if (N && !/^[1-9]\d{0,29}$/.test(N)) { $("#cMsg").textContent = "The conductor must be a positive whole number, or left empty."; $("#cN").focus(); return; }
+  var spec = co.join(",") + (N || name ? ":" + N : "") + (name ? ":" + name : "");
+  try { parseSpec(spec); } catch (e) { $("#cMsg").textContent = e.message; return; }
+  $("#cMsg").textContent = "";
+  if (addCurve(spec)) closeOv();
+}
+$("#cGo").addEventListener("click", customAdd);
+$("#ovCustom").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") customAdd(); });
+
+/* ---------- themes ---------- */
+function setTheme(id) {
+  if (!THEMES.some(function (t) { return t.id === id; })) return;
+  S.theme = id; document.documentElement.setAttribute("data-theme", id);
+  document.querySelectorAll("#swatches button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === id); });
+  savePrefs(); writeURL(); renderLegend(); renderTable(); dirty();
+}
+THEMES.forEach(function (t) {
+  var b = el("button"); b.dataset.theme = t.id; b.setAttribute("data-theme", t.id);
+  b.appendChild(document.createTextNode(t.name)); b.appendChild(el("small", null, t.note));
+  b.addEventListener("click", function () { setTheme(t.id); });
+  $("#swatches").appendChild(b);
+});
+$("#ovTheme").addEventListener("keydown", function (e) {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  var i = THEMES.findIndex(function (t) { return t.id === S.theme; }), n = THEMES.length;
+  i = (i + (e.key === "ArrowRight" ? 1 : n - 1)) % n; setTheme(THEMES[i].id);
+  var b = $('#swatches button[data-theme="' + THEMES[i].id + '"]'); if (b) b.focus();
+  e.preventDefault();
+});
+
+/* ---------- report, CSV, selftest ---------- */
+function report() {
+  var head = ["curve", "N", "rank", "X", "walk_slope", "nagao_rank", "root_number", "analytic_rank", "L_r", "goldfeld_ratio", "natural_ratio", "status"];
+  var rows = S.series.map(function (s) {
+    var r = s.res, L = r && r.haveL;
+    return [s.label, s.spec.N || "-", s.rank == null ? "-" : s.rank, S.X, r ? fx(r.slope, 3) : "-", r ? fx(r.nagaoRank, 2) : "-",
+      L ? (r.w > 0 ? "+1" : "-1") : "-", L ? r.arank : "-", L ? r.Lr.toPrecision(10) : "-", L ? r.gratio.toFixed(4) : "-",
+      L ? r.nratio.toFixed(4) : "-", s.status === "error" ? "error: " + s.err : s.status].join("\t");
+  });
+  return "# spirula report " + new Date().toISOString() + "\n# walk_slope -> rank (Birch and Swinnerton-Dyer 1965); goldfeld_ratio -> sqrt 2 (Goldfeld 1982); natural_ratio -> 1\n" +
+    head.join("\t") + "\n" + rows.join("\n") + "\n";
+}
+function copyText(txt, what) {
+  var done = function () { toast("Copied " + what + " (" + txt.length.toLocaleString() + " characters)."); };
+  var fallback = function () {
+    var ta = el("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed. Select the text and copy it by hand."); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+}
+function saveCSV() {
+  var walkView = S.view === "walk", out = [walkView ? "curve,loglogX,p,logP,logP_natural" : "curve,logX,p,nagao_sum"];
+  S.series.forEach(function (s) {
+    if (!s.walk) return;
+    var name = '"' + s.label.replace(/"/g, '""') + '"';
+    if (walkView) s.walk.t.forEach(function (t, i) { out.push([name, t.toFixed(2), s.walk.x[i], s.walk.y[i].toFixed(5), s.walk.yn[i].toFixed(5)].join(",")); });
+    else s.nag.lx.forEach(function (l, i) { out.push([name, l.toFixed(2), s.nag.x[i], s.nag.y[i].toFixed(5)].join(",")); });
+  });
+  if (out.length < 2) { toast("Nothing to save yet."); return; }
+  if (FRAMED) { copyText(out.join("\n") + "\n", "the CSV"); return; }
+  var a = el("a"); a.href = URL.createObjectURL(new Blob([out.join("\n") + "\n"], {type: "text/csv"}));
+  a.download = "spirula-" + S.view + "-" + S.X + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  toast("Saved " + a.download + ".");
+}
+function runSelftest() {
+  openOv("#ovTest"); $("#testSum").textContent = "Running…"; $("#testOut").textContent = "";
+  setTimeout(function () {
+    var r = selftest();
+    $("#testSum").textContent = "selftest " + r.ok + "/" + r.n + " passed" + (r.ok === r.n ? "." : ". See the FAIL lines.");
+    $("#testOut").textContent = r.lines.join("\n");
+  }, 30);
+}
+/* ---------- actions and keys: every key has a button ---------- */
+function setView(v) { if ((v === "walk" || v === "nagao") && v !== S.view) { S.view = v; S.cross = -1; afterChange(); } }
+function clearAll() {
+  if (!S.series.length) { toast("The chart is already empty."); return; }
+  var snap = S.series.slice(), n = snap.length;
+  if (job) restartWorker();
+  S.series = []; afterChange();
+  S.undo = function () { if (S.series.length) return; S.series = snap; snap.forEach(function (s) { if (s.status !== "done" && s.status !== "error") s.status = "queued"; }); afterChange(); pump(); };
+  toast("Cleared " + n + (n === 1 ? " curve." : " curves."), true);
+}
+var ACTIONS = {
+  help: function () { openOv("#ovHelp"); },
+  curve: function () { closeOv(); $("#pick").focus(); },
+  add: function () { var v = $("#pick").value; if (v === "custom") openOv("#ovCustom"); else addCurve(v); },
+  view: function () { setView(S.view === "walk" ? "nagao" : "walk"); },
+  theme: function () { openOv("#ovTheme"); },
+  copy: function () { copyText(report(), "the report"); },
+  csv: saveCSV, clear: clearAll, test: runSelftest,
+  esc: function () { if (!closeOv() && !stopAll()) hideCross(); }
+};
+document.querySelectorAll(".fkeys button").forEach(function (b) { b.addEventListener("click", function () { ACTIONS[b.dataset.k](); }); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { ACTIONS.esc(); return; }
+  var fk = {F1: "help", F2: "curve", F3: "add", F4: "view"}[e.key];
+  if (fk) { e.preventDefault(); ACTIONS[fk](); return; }
+  var tag = document.activeElement && document.activeElement.tagName;
+  if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector(".ov.on")) return;
+  var k = {h: "help", "?": "help", c: "curve", a: "add", v: "view", t: "theme", y: "copy", s: "csv", x: "clear", k: "test"}[e.key.toLowerCase()];
+  if (k) { e.preventDefault(); ACTIONS[k](); }
+});
+
+/* ---------- URL options are presets; prefs remember the last setup ---------- */
+function writeURL() {
+  if (S.agent || S.booting) return;
+  var q = new URLSearchParams();
+  S.series.forEach(function (s) { q.append("c", s.src); });
+  if (S.X !== XDEF) q.set("X", S.X);
+  if (S.view !== "walk") q.set("view", S.view);
+  if (S.theme !== "amber") q.set("theme", S.theme);
+  var qs = q.toString().replace(/%2C/gi, ",").replace(/%3A/gi, ":");
+  try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "")); } catch (e) {}
+}
+function savePrefs() {
+  if (S.agent || S.booting) return;
+  try { localStorage.setItem("spirula:prefs", JSON.stringify({theme: S.theme, X: S.X, view: S.view, c: S.series.map(function (s) { return s.src; })})); } catch (e) {}
+}
+function loadPrefs() { try { return JSON.parse(localStorage.getItem("spirula:prefs") || "null") || {}; } catch (e) { return {}; } }
+function maybeAgent() {
+  if (!S.agent || job || S.series.some(function (s) { return s.status === "queued"; })) return;
+  $("#out").textContent = report(); document.title = "spirula · done";
+}
+window.spirula = {
+  presets: PRESETS.map(function (p) { return p.id; }),
+  report: report,
+  selftest: function () { return selftest(); },
+  run: function (list, X) {                              /* agents: run curves, get the TSV report back */
+    return new Promise(function (resolve) {
+      restartWorker(); S.series = [];
+      if (X && XS.indexOf(+X) >= 0) { S.X = +X; $("#xsel").value = String(S.X); }
+      (list || DEFAULT_SET).forEach(function (c) { addCurve(c, true); });
+      var iv = setInterval(function () { if (!job && !S.series.some(function (s) { return s.status === "queued"; })) { clearInterval(iv); resolve(report()); } }, 150);
+    });
+  }
+};
+
+/* ---------- boot ---------- */
+(function boot() {
+  S.booting = true;
+  if (FRAMED) { var cb = document.querySelector('.fkeys [data-k="csv"]'); cb.textContent = ""; cb.appendChild(el("b", null, "S")); cb.appendChild(document.createTextNode("Copy CSV")); }
+  var sel = $("#pick"), g1 = el("optgroup"), g2 = el("optgroup"), prev;
+  g1.label = "Smallest conductors"; g2.label = "Record ranks";
+  PRESETS.forEach(function (p) {
+    var o = el("option", null, p.N ? p.id + " · rank " + p.rank + " · N " + fmtN(p.N) : p.id + " · rank " + p.rank + " · " + p.note.replace(/,.*/, ""));
+    o.value = p.id; (p.N ? g1 : g2).appendChild(o);
+  });
+  sel.appendChild(g1); sel.appendChild(g2);
+  var oc = el("option", null, "Your own curve…"); oc.value = "custom"; sel.appendChild(oc);
+  sel.value = prev = "234446a1";
+  sel.addEventListener("change", function () { if (sel.value === "custom") { sel.value = prev; openOv("#ovCustom"); } else prev = sel.value; });
+  $("#add").addEventListener("click", ACTIONS.add);
+  $("#xsel").addEventListener("change", function (e) { setX(e.target.value); });
+  $("#vWalk").addEventListener("click", function () { setView("walk"); });
+  $("#vNag").addEventListener("click", function () { setView("nagao"); });
+  $("#resume").addEventListener("click", resume);
+  $("#loadDefault").addEventListener("click", function () { DEFAULT_SET.forEach(function (c) { addCurve(c, true); }); });
+  var q = new URLSearchParams(location.search), pr = loadPrefs();
+  setTheme(q.get("theme") || pr.theme || "amber");
+  var X = +(q.get("X") || pr.X || XDEF);
+  S.X = XS.reduce(function (a, b) { return Math.abs(b - X) < Math.abs(a - X) ? b : a; }, XDEF);
+  $("#xsel").value = String(S.X);
+  S.view = (q.get("view") || pr.view) === "nagao" ? "nagao" : "walk";
+  S.agent = q.get("out") === "text";
+  if (S.agent) { var pre = el("pre", null, "# spirula: counting…"); pre.id = "out"; document.body.appendChild(pre); document.body.classList.add("agent"); }
+  makeWorker();
+  var cs = q.getAll("c");
+  if (!cs.length) cs = Array.isArray(pr.c) && pr.c.length ? pr.c : DEFAULT_SET;
+  cs.slice(0, MAXS).forEach(function (c) { addCurve(c, S.agent); });
+  S.booting = false;
+  afterChange(); pump();
+  if (q.get("selftest") === "1") runSelftest();
+})();
+})();
+</script>
+</body>
+</html>

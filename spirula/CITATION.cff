@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, its data or its figures, please cite it as below."
+title: "Spirula: rational points as Goldstone modes, a spectral program for the Birch and Swinnerton-Dyer conjecture"
+abstract: >-
+  A conditional theorem reducing the Birch and Swinnerton-Dyer conjecture to five axioms
+  about an arithmetic cohomology with a flow, its function-field model, and reproducible
+  numerics: the partial Euler product drifts at a slope equal to the rank for ranks 0 to 6,
+  and Goldfeld's sqrt(2) in its constant disappears under natural truncation.
+type: software
+authors:
+  - family-names: Haimerl
+    given-names: Jason
+version: 0.1.0
+date-released: 2021-11-29
+license: MIT
+keywords:
+  - elliptic curves
+  - Birch and Swinnerton-Dyer conjecture
+  - L-functions
+  - partial Euler products
+  - number theory
