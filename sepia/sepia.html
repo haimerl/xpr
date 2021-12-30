@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sepia · dark charges on Fermat varieties</title>
+<meta name="description" content="Counts the Hodge classes on Fermat varieties and sorts them by the classical construction that carries them. The ones nothing simple carries are the dark charges.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M16 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z' fill='%23d9a066'/%3E%3Ccircle cx='13' cy='19' r='2.6' fill='%23000'/%3E%3C/svg%3E">
+<style id="app-css">
+:root,[data-skin]{
+  --bg:#000;--panel:#0b0805;--ink:#e8c79a;--dim:#9a7f5e;--faint:#3a2c1d;--line:#2a2016;--accent:#ffb454;--warn:#ff7a5c;
+  --glow:0 0 6px rgba(255,180,84,.25);--radius:6px;--btn-shadow:2px 2px 0 #3a2c1d;--scan:.05;
+  --c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#d28e05;--c4:#e24d8b;--c5:#0aac23;--c6:#9887ef;
+  --font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+[data-skin=green]{--panel:#030a05;--ink:#7dff9c;--dim:#3f9a58;--faint:#12301b;--line:#0f2416;--accent:#b6ffc8;--glow:0 0 6px rgba(80,255,130,.3);--btn-shadow:2px 2px 0 #12301b}
+[data-skin=vfd]{--panel:#020a0a;--ink:#5ff2dc;--dim:#2f9c8e;--faint:#0e2b28;--line:#0c2321;--accent:#b9fff3;--glow:0 0 7px rgba(80,240,220,.35);--btn-shadow:2px 2px 0 #0e2b28}
+[data-skin=oled]{--panel:#070707;--ink:#e6e6e6;--dim:#8c8c8c;--faint:#262626;--line:#1c1c1c;--accent:#fff;--glow:none;--btn-shadow:2px 2px 0 #262626;--scan:0}
+[data-skin=paper]{--bg:#f3eee3;--panel:#fbf8f1;--ink:#2b2118;--dim:#6e5e4b;--faint:#d9cfbd;--line:#e3dac9;--accent:#8a4b00;--warn:#b3261e;--glow:none;--btn-shadow:2px 2px 0 #cdbfa6;--scan:0;
+  --c0:#257de0;--c1:#f47230;--c2:#00b894;--c3:#f2a600;--c4:#ee7fac;--c5:#008a17;--c6:#6a4ce2}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:13.5px/1.45 var(--font);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--scan);background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);z-index:50}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--faint);border-radius:var(--radius);box-shadow:var(--btn-shadow);padding:5px 10px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:translate(1px,1px);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{background:var(--bg);border:1px solid var(--faint);border-radius:var(--radius);padding:5px 8px;min-width:0}
+select{cursor:pointer}
+a{color:var(--accent)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;text-shadow:var(--glow)}
+.brand b{font-size:18px;letter-spacing:.18em;color:var(--accent)}
+.brand span{color:var(--dim)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl label{color:var(--dim)}
+.seg{display:inline-flex;gap:4px;align-items:center}
+.seg button{min-width:34px;padding:5px 8px}
+.step{display:inline-flex;gap:4px;align-items:center}
+.step input{width:5.2em;text-align:center}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right)) 74px max(12px,env(safe-area-inset-left));max-width:1560px;margin:0 auto}
+@media (min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-width:0}
+.panel h2,.panel h3{margin:0 0 6px;font-size:14px;color:var(--accent);text-shadow:var(--glow);font-weight:600}
+.panel h2{font-size:17px}
+.eq{color:var(--dim);margin-bottom:10px;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tile{border:1px solid var(--line);border-radius:var(--radius);padding:8px}
+.tile b{display:block;font-size:clamp(15px,4.4vw,22px);color:var(--ink);text-shadow:var(--glow);overflow-wrap:anywhere}
+.tile span{color:var(--dim);font-size:12px}
+.tile.dark b{color:var(--c4)}
+.bar{display:flex;gap:2px;height:22px;margin:4px 0 8px;border-radius:4px;overflow:hidden;cursor:pointer}
+.bar div{height:100%;min-width:3px}
+.legend{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 10px;align-items:center;font-size:12.5px}
+.legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .num{text-align:right;font-variant-numeric:tabular-nums}
+.legend .hd{color:var(--dim)}
+.status{margin-top:10px;padding:8px;border-left:3px solid var(--accent);background:rgba(127,127,127,.06)}
+.status b{color:var(--accent)}
+.diamond{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px;margin-top:12px}
+.diamond div{border:1px solid var(--line);border-radius:4px;padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+.diamond div.mid{border-color:var(--accent)}
+.diamond small{display:block;color:var(--dim);font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 9px;text-align:left;font-size:12.5px}
+.chips button small{display:block;color:var(--dim);font-size:11px}
+.muted{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row input{flex:1 1 14em}
+.sweephead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chartbox{position:relative;height:clamp(220px,42vh,460px)}
+.chartbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--faint);border-radius:4px;padding:6px 8px;font-size:12px;white-space:nowrap;display:none;z-index:5;box-shadow:var(--btn-shadow)}
+.tip b{color:var(--accent)}
+.clegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:6px}
+.clegend span{display:inline-flex;gap:6px;align-items:center}
+.clegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tablebox{max-height:clamp(220px,42vh,460px);overflow:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);color:var(--dim);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+tr.sel td{color:var(--accent)}
+td.bad{color:var(--warn)}
+.prog{color:var(--dim);font-size:12px;min-height:1.4em}
+.out{margin-top:8px}
+.out .tbox{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:4px;margin-top:6px}
+.err{color:var(--warn)}
+.fkeys{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line);z-index:20}
+.fkeys::-webkit-scrollbar{display:none}
+.fkeys button{flex:0 0 auto;padding:6px 10px;font-size:12.5px}
+.fkeys kbd{color:var(--accent);font:inherit;margin-right:5px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
+.ov.open{display:flex}
+.dlg{background:var(--panel);border:2px double var(--faint);border-radius:var(--radius);max-width:760px;width:100%;max-height:100%;overflow:auto;padding:16px}
+.dlg h2{margin:0 0 8px;color:var(--accent);font-size:16px}
+.dlg p,.dlg li{color:var(--ink)}
+.dlg .close{float:right}
+.dlg pre{white-space:pre-wrap;font-size:12px;color:var(--dim)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.swatches button{background:var(--bg);color:var(--ink);border-color:var(--faint);text-align:left;padding:10px}
+.swatches button i{display:block;height:8px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4))}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);border-radius:var(--radius);padding:8px 12px;display:none;z-index:70;max-width:92vw}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.brand span{display:none}.tiles{gap:6px}.tile{padding:6px}.legend{font-size:12px}}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.dark{grid-column:span 2}}
+@media (pointer:coarse){button,input,select{min-height:42px}.seg button,.step button{min-width:42px}.chips button{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>SEPIA</b><span>dark charges on Fermat varieties</span></div>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="dimension n"><label>n</label>
+      <button data-n="2" aria-pressed="false">2</button><button data-n="4" aria-pressed="true">4</button><button data-n="6" aria-pressed="false">6</button><button data-n="8" aria-pressed="false">8</button>
+    </div>
+    <div class="step"><label for="m">m</label>
+      <button id="mdec" aria-label="degree minus one">−</button><input id="m" type="number" inputmode="numeric" min="2" max="240" value="33" aria-label="degree m"><button id="minc" aria-label="degree plus one">+</button>
+    </div>
+  </div>
+</header>
+<main>
+ <div class="col">
+  <section class="panel" id="sum" aria-live="polite">
+    <h2 id="title">X⁴₃₃</h2>
+    <div class="eq" id="eq"></div>
+    <div class="tiles">
+      <div class="tile"><b id="tH">…</b><span>rational Hodge classes</span></div>
+      <div class="tile"><b id="tP">…</b><span id="tPs">of the primitive classes</span></div>
+      <div class="tile dark"><b id="tD">…</b><span id="tDs">dark</span></div>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="Hodge classes split by the construction that carries them; the table below has the numbers"></div>
+    <div class="legend" id="legend"></div>
+    <div class="status" id="status"></div>
+    <div class="prog" id="busy"></div>
+    <div class="diamond" id="diamond" aria-label="Hodge numbers of the primitive middle cohomology"></div>
+  </section>
+  <section class="panel" id="darkp">
+    <h3>Dark orbits <span id="darkcount" class="muted"></span></h3>
+    <div class="chips" id="darklist"></div>
+  </section>
+ </div>
+ <div class="col">
+  <section class="panel" id="sweepp">
+    <div class="sweephead">
+      <h3 style="margin:0">Dark orbits across degrees</h3>
+      <div class="row"><select id="to" aria-label="range of degrees"></select><button id="viewbtn" aria-pressed="false">Table</button></div>
+    </div>
+    <div id="chartwrap">
+      <div class="chartbox"><canvas id="cv" role="img" aria-label="Bar chart of dark Galois orbits for each degree m; press V for the same numbers as a table"></canvas><div class="tip" id="tip"></div></div>
+      <div class="clegend"><span><i style="background:var(--c4)"></i>new at that degree</span><span><i style="background:var(--c6)"></i>lifted from a smaller degree</span><span class="muted">tap a bar to open that degree</span></div>
+    </div>
+    <div id="tablewrap" style="display:none">
+      <div class="tablebox"><table><thead><tr><th>m</th><th>Hodge classes</th><th>orbits</th><th>dark</th><th>new</th><th>deep</th><th>status</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </section>
+  <section class="panel" id="insp">
+    <h3>Inspect a character</h3>
+    <div class="row"><input id="ia" inputmode="text" autocomplete="off" spellcheck="false" placeholder="e.g. 1,4,16,22,25,31" aria-label="character: entries separated by commas"><button id="ib">Check</button></div>
+    <div class="out" id="io"></div>
+  </section>
+ </div>
+</main>
+<nav class="fkeys" aria-label="keys">
+  <button data-act="help"><kbd>F1</kbd>Help</button>
+  <button data-act="prev"><kbd>←</kbd>m−1</button>
+  <button data-act="next"><kbd>→</kbd>m+1</button>
+  <button data-act="dim"><kbd>↑</kbd>next n</button>
+  <button data-act="insp"><kbd>I</kbd>Inspect</button>
+  <button data-act="view"><kbd>V</kbd>Table</button>
+  <button data-act="theme"><kbd>T</kbd>Theme</button>
+  <button data-act="test"><kbd>S</kbd>Selftest</button>
+  <button data-act="copy"><kbd>C</kbd>Copy report</button>
+</nav>
+<div class="ov" id="help" role="dialog" aria-modal="true" aria-labelledby="helpt"><div class="dlg">
+  <button class="close" data-act="close">Close</button>
+  <h2 id="helpt">Sepia: dark charges on Fermat varieties</h2>
+  <p>The Fermat variety X<sup>n</sup><sub>m</sub> is x<sub>0</sub><sup>m</sup> + … + x<sub>n+1</sub><sup>m</sup> = 0. Its middle cohomology splits into lines, one per character a = (a<sub>0</sub>, …, a<sub>n+1</sub>) with entries 1 to m−1 adding up to a multiple of m. A line holds rational Hodge classes when |t·a| = (sum of t·a<sub>i</sub> mod m)/m equals n/2 + 1 for every unit t mod m (Shioda 1979). The Hodge conjecture says each such class is made of subvarieties.</p>
+  <p>Sepia counts those classes and sorts each by the cheapest classical construction that carries it:</p>
+  <ul>
+    <li><b>linear subspaces</b>: entries pair up as x and m−x.</li>
+    <li><b>joins</b>: splits into two smaller Hodge characters, each carried (Shioda's inductive structure).</li>
+    <li><b>completed joins</b>: splits into two odd parts with sums s and −s that become carried characters once −s and s are added.</li>
+    <li><b>curve products</b>: fourfolds only, two triples that each add up to a multiple of m.</li>
+    <li><b>standard cycles</b>: Aoki's character x, x+d, …, x+(p−1)d, m−px for an odd prime p = n+1 dividing m, with d = m/p.</li>
+    <li><b>dark</b>: none of these. In physics terms, a charge that no simple brane carries.</li>
+  </ul>
+  <p>Surfaces and points count as carried pieces, by the Lefschetz (1,1) theorem. In dimension 6 and 8, a dark orbit is <b>deep</b> when it stays dark even after Kang's theorem (2016, every Fermat fourfold) is allowed to carry the fourfold pieces. The status line says where the Hodge conjecture for the shown variety is proved. In the chart, pink bars count dark orbits that are new at that degree and purple ones count orbits lifted from a smaller degree m/g.</p>
+  <p>A pattern in the data: once standard cycles count, fourfolds up to m = 250 have dark classes only when 2 or 3 divides m, as surfaces do (a theorem of Shioda). Try n = 6 at m = 51 (no dark classes, a case we found nowhere in print) and n = 8 at m = 51 (one deep orbit, the darkest charge here).</p>
+  <p><b>Keys.</b> ← → degree (Shift: ±10) · ↑ ↓ dimension · I inspect · V chart or table · T theme · S selftest · C copy report · Esc close or stop · F1 or H this help.</p>
+  <p><b>Link options.</b> m, n, to (sweep range), theme (sepia, green, vfd, oled, paper), view=table, a (a character to inspect). For example ?m=36&amp;n=4&amp;a=1,4,13,27,29,34.</p>
+  <p><b>For agents.</b> Add out=text for a plain-text report (add to= for the sweep rows). The page also exposes window.sepia with census, check, diamond, selftest and report. The engine is the same as src/sepia.c, and the selftest checks 209 values from the literature and a brute force.</p>
+</div></div>
+<div class="ov" id="theme" role="dialog" aria-modal="true" aria-labelledby="themet"><div class="dlg">
+  <button class="close" data-act="close">Close</button>
+  <h2 id="themet">Theme</h2>
+  <p class="muted">Arrow keys flip through them.</p>
+  <div class="swatches" id="swatches"></div>
+</div></div>
+<div class="ov" id="self" role="dialog" aria-modal="true" aria-labelledby="selft"><div class="dlg">
+  <button class="close" data-act="close">Close</button>
+  <h2 id="selft">Selftest</h2>
+  <p id="selfsum">running…</p>
+  <pre id="selfout"></pre>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script id="core">
+/* sepia core: Hodge classes on Fermat varieties, the same algorithm as src/sepia.c. No DOM, so it
+   runs on the page and, copied into a Blob, in a worker. */
+var SEPIA = (function () {
+  'use strict';
+  var NF = 8, M = 0, L = 0, Y = 0, NU = 0, NFU = 0;
+  var U = new Int32Array(2000), TAB = new Int32Array(1), TFO = new Int32Array(NF);
+  var PF = new Int32Array(NF * 16), W = new Int32Array(NF), A = new Int32Array(16), CB = new Int32Array(16);
+  var TN = ['linear', 'dec', 'p2', 'zsplit', 'std', 'dark'], LIN = 0, DEC = 1, P2 = 2, ZS = 3, STD = 4, DARK = 5;
+  var F = [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800];
+  var SB = [], SC = [], DEPTH = 0, WMASK = -1, CUR = null, WANT = false, KANG = 0;
+  for (var d0 = 0; d0 < 8; d0++) { SB.push(new Int32Array(16)); SC.push(new Int32Array(16)); }
+
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  function pop(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+  function setup(m, n) {
+    if (!(m >= 2 && m <= 2000 && m === Math.floor(m))) throw new Error('degree m must be a whole number 2..2000');
+    if (!(n >= 0 && n <= 8 && n % 2 === 0)) throw new Error('dimension n must be even, 0..8');
+    M = m; L = n + 2; Y = n / 2 + 1; NU = 0;
+    for (var t = 1; t < m; t++) if (gcd(t, m) === 1) U[NU++] = t;
+    if (TAB.length < NU * m) TAB = new Int32Array(NU * m);
+    for (var u = 0; u < NU; u++) { var tt = U[u], b = u * m; for (var v = 0; v < m; v++) TAB[b + v] = (tt * v) % m; }
+    NFU = 0;
+    for (u = 1; u < NU && NFU < NF; u++) if (U[u] !== m - 1) TFO[NFU++] = u * m;
+  }
+  function hodge(a, k, target) {             /* sum of (t*a_i mod m) = target*m for every unit t */
+    var want = target * M;
+    for (var u = 0; u < NU; u++) {
+      var b = u * M, s = 0;
+      for (var i = 0; i < k; i++) s += TAB[b + a[i]];
+      if (s !== want) return false;
+    }
+    return true;
+  }
+  function sortk(a, k) { for (var i = 1; i < k; i++) { var x = a[i], j = i - 1; while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; } a[j + 1] = x; } }
+  function isLinear(a, k) { for (var i = 0; i < (k >> 1); i++) if (a[i] + a[k - 1 - i] !== M) return false; return true; }
+  function isPrime(p) { if (p < 2) return false; for (var q = 2; q * q <= p; q++) if (p % q === 0) return false; return true; }
+  var SS = new Int32Array(16);
+  function isStandard(a, k) {                /* Aoki: {x, x+d, ..., x+(p-1)d, m-px}, odd prime p = k-1 dividing m */
+    var p = k - 1, d, i, j, x;
+    if (p < 3 || !isPrime(p) || M % p) return false;
+    d = M / p;
+    for (i = 0; i < k; i++) {
+      x = a[i] % d;
+      if (!x || d / gcd(x, d) <= 2) continue;
+      for (j = 0; j < p; j++) SS[j] = x + j * d;
+      SS[p] = M - p * x; sortk(SS, k);
+      for (j = 0; j < k && SS[j] === a[j]; j++);
+      if (j === k) return true;
+    }
+    return false;
+  }
+  function found(mask, type) { if (DEPTH === 1) WMASK = mask; DEPTH--; return type; }
+  function lit(a, k) { return k <= 4 || (KANG && k === 6) || classifyK(a, k) !== DARK; }   /* KANG: Kang 2016 carries fourfolds */
+  function classifyK(a, k) {                 /* a sorted Hodge character of length k */
+    var b = SB[DEPTH], c = SC[DEPTH], full = (1 << k) - 1, mask, pc, s, kb, kc, i;
+    DEPTH++;
+    if (isLinear(a, k)) return found(-1, LIN);
+    for (mask = 1; mask < full; mask += 2) {               /* even split into two Hodge parts */
+      pc = pop(mask);
+      if (pc & 1 || pc < 2 || pc > k - 2) continue;
+      kb = kc = s = 0;
+      for (i = 0; i < k; i++) if (mask >> i & 1) { b[kb++] = a[i]; s += a[i]; } else c[kc++] = a[i];
+      if (s % M) continue;
+      if (hodge(b, kb, kb >> 1) && lit(b, kb) && lit(c, kc)) return found(mask, DEC);
+    }
+    for (mask = 1; mask < full; mask += 2) {               /* odd split completed by -s and s */
+      pc = pop(mask);
+      if (!(pc & 1) || pc < 3 || pc > k - 3) continue;
+      kb = kc = s = 0;
+      for (i = 0; i < k; i++) if (mask >> i & 1) { b[kb++] = a[i]; s += a[i]; } else c[kc++] = a[i];
+      s %= M;
+      if (!s) continue;
+      b[kb++] = M - s; c[kc++] = s; sortk(b, kb); sortk(c, kc);
+      if (hodge(b, kb, kb >> 1) && lit(b, kb) && lit(c, kc)) return found(mask, P2);
+    }
+    if (k === 6) for (mask = 1; mask < full; mask += 2) {  /* two zero-sum triples */
+      if (pop(mask) !== 3) continue;
+      s = 0;
+      for (i = 0; i < 6; i++) if (mask >> i & 1) s += a[i];
+      if (s % M === 0) return found(mask, ZS);
+    }
+    if (isStandard(a, k)) return found(-1, STD);
+    return found(-1, DARK);
+  }
+  function classify(a) { DEPTH = 0; WMASK = -1; return classifyK(a, L); }
+  function deep(a) { if (L <= 6) return false; KANG = 1; var k = classify(a); KANG = 0; return k === DARK; }
+  function canonIsSelf(a) {                  /* least sorted element of its Galois orbit? */
+    for (var u = 1; u < NU; u++) {
+      var b = u * M, i;
+      for (i = 0; i < L; i++) CB[i] = TAB[b + a[i]];
+      sortk(CB, L);
+      for (i = 0; i < L; i++) { if (CB[i] < a[i]) return false; if (CB[i] > a[i]) break; }
+    }
+    return true;
+  }
+  function perms(a, k) {
+    var p = F[k];
+    for (var i = 0; i < k;) { var j = i; while (j < k && a[j] === a[i]) j++; p /= F[j - i]; i = j; }
+    return p;
+  }
+  function isNew(a, k) { var g = M; for (var i = 0; i < k; i++) g = gcd(g, a[i]); return g === 1; }
+  function liftedFrom(a) { var g = M; for (var i = 0; i < L; i++) g = gcd(g, a[i]); return M / g; }
+  function orbitLines(a) {
+    var seen = {}, tot = 0, b = new Int32Array(L);
+    for (var u = 0; u < NU; u++) {
+      for (var i = 0; i < L; i++) b[i] = TAB[u * M + a[i]];
+      sortk(b, L);
+      var key = Array.prototype.join.call(b, ',');
+      if (!seen[key]) { seen[key] = 1; tot += perms(b, L); }
+    }
+    return tot;
+  }
+  function visit() {
+    if (!hodge(A, L, Y)) return;
+    var k = classify(A), self = canonIsSelf(A), p = perms(A, L);
+    CUR.chars[k] += p; CUR.hodge += p;
+    if (!self) return;
+    CUR.orbits[k]++; CUR.orbitsAll++;
+    if (k !== DARK) return;
+    var nw = isNew(A, L), dp = deep(A), from = liftedFrom(A), un = dp && (nw || !knownLit(from, L - 2));
+    if (nw) CUR.darkNew++;
+    if (dp) CUR.deep++;
+    if (un) CUR.uncovered++;                 /* deep, and not pulled back from a covered degree */
+    if (WANT && CUR.dark.length < 3000) CUR.dark.push({ a: Array.prototype.slice.call(A, 0, L), from: from, isNew: nw, deep: dp, uncovered: un, lines: orbitLines(A) });
+  }
+  function rec(i, lo, rest) {                /* sorted entries lo..m-1 summing exactly to rest */
+    var left = L - i, vmin = rest - (M - 1) * (left - 1), vmax = Math.floor(rest / left), v, f;
+    if (vmin < lo) vmin = lo;
+    if (left === 2) {
+      for (f = 0; f < NFU; f++) W[f] = Y * M - PF[f * 16 + i];
+      for (v = vmin; v <= vmax; v++) {
+        var r = rest - v;
+        f = 0;
+        while (f < NFU && TAB[TFO[f] + v] + TAB[TFO[f] + r] === W[f]) f++;
+        if (f < NFU) continue;
+        A[i] = v; A[i + 1] = r; visit();
+      }
+      return;
+    }
+    for (v = vmin; v <= vmax; v++) {
+      A[i] = v;
+      for (f = 0; f < NFU; f++) PF[f * 16 + i + 1] = PF[f * 16 + i] + TAB[TFO[f] + v];
+      rec(i + 1, v, rest - v);
+    }
+  }
+  function census(m, n, wantDark) {
+    if (n < 2) throw new Error('dimension n must be 2, 4, 6 or 8');
+    setup(m, n);
+    CUR = { m: m, n: n, hodge: 0, chars: [0, 0, 0, 0, 0, 0], orbits: [0, 0, 0, 0, 0, 0], orbitsAll: 0, darkNew: 0, deep: 0, uncovered: 0, dark: [] };
+    WANT = !!wantDark;
+    for (var f = 0; f < NF; f++) PF[f * 16] = 0;
+    rec(0, 1, Y * M);
+    CUR.primitive = primDim(m, n).toString();
+    CUR.status = status(m, n, CUR.chars[DARK], CUR.deep, CUR.uncovered);
+    return CUR;
+  }
+  function strip(m, p) { while (m % p === 0) m /= p; return m; }
+  function primePower(m) { var p = 2; while (m % p) p++; return strip(m, p) === 1; }
+  function aokiForm(m) {                     /* Aoki 2000, Thm 0.1 */
+    var r = strip(strip(m, 2), 3);
+    if (strip(strip(r, 5), 7) === 1 && (r % 5 || r % 7)) return true;
+    return m % 2 === 0 && m % 4 !== 0 && primePower(m / 2);
+  }
+  function knownLit(d, n) {                  /* a result we cite covers X_d^n */
+    if (n <= 4 || d <= 20 || primePower(d) || aokiForm(d)) return true;
+    return d < 65 && d !== 44 && d !== 51 && d !== 52;
+  }
+  function status(m, n, dark, deepO, unc) {
+    if (n <= 2) return 'lefschetz';
+    if (dark === 0) return 'classical';
+    if (m <= 20) return 'shioda79';
+    if (primePower(m)) return 'aoki87';
+    if (aokiForm(m)) return 'aoki00';
+    if (n === 4 || deepO === 0) return 'kang16';
+    if (knownLit(m, n)) return 'prior';
+    if (unc === 0) return 'lifted';
+    return 'uncovered';
+  }
+  function diamond(m, n) {                   /* primitive Hodge numbers h^{n-q,q}, q = 0..n, as BigInt */
+    var k = n + 2, S = k * (m - 1), d = [], e = [], s, i, q, h = [];
+    for (s = 0; s <= S; s++) { d.push(BigInt(0)); e.push(BigInt(0)); }
+    d[0] = BigInt(1);
+    for (i = 0; i < k; i++) {
+      var w = BigInt(0);
+      for (s = 0; s <= S; s++) { e[s] = w; w += d[s]; if (s - m + 1 >= 0) w -= d[s - m + 1]; }
+      var t = d; d = e; e = t;
+    }
+    for (q = 0; q <= n; q++) h.push((q + 1) * m <= S ? d[(q + 1) * m] : BigInt(0));
+    return h;
+  }
+  function primDim(m, n) {
+    var p = BigInt(1), b = BigInt(m - 1);
+    for (var i = 0; i < n + 2; i++) p *= b;
+    return n % 2 ? (p - b) / BigInt(m) : (p + b) / BigInt(m);
+  }
+  function check(m, list) {                  /* one character, as the CLI's check command */
+    var a = list.map(function (x) { return Math.round(Number(x)); }), k = a.length, i, s = 0;
+    if (a.some(function (x) { return !isFinite(x); })) throw new Error('entries must be whole numbers');
+    if (k < 4 || k > 10 || k % 2) throw new Error('give an even number of entries, 4 to 10 (dimension = entries - 2)');
+    setup(m, k - 2);
+    for (i = 0; i < k; i++) { a[i] = ((a[i] % m) + m) % m; if (!a[i]) throw new Error('entries must be nonzero mod ' + m); s += a[i]; }
+    if (s % m) throw new Error('entries must sum to 0 mod ' + m + ' (they sum to ' + s + ')');
+    var arr = new Int32Array(a); sortk(arr, k);
+    var isH = hodge(arr, k, Y), type = isH ? classify(arr) : -1, mask = WMASK, dp = type === DARK && deep(arr), rows = [];
+    for (var u = 0; u < NU; u++) {
+      var b = new Int32Array(k), sum = 0;
+      for (i = 0; i < k; i++) { b[i] = TAB[u * m + arr[i]]; sum += b[i]; }
+      sortk(b, k);
+      rows.push({ t: U[u], ta: Array.prototype.slice.call(b), abs: sum / m });
+    }
+    var A1 = [], A2 = [];
+    if (mask >= 0) for (i = 0; i < k; i++) (mask >> i & 1 ? A1 : A2).push(arr[i]);
+    return { m: m, n: k - 2, a: Array.prototype.slice.call(arr), hodge: isH, type: isH ? TN[type] : null,
+      split: mask >= 0 ? [A1, A2] : null, isNew: isNew(arr, k), deep: dp, want: Y, rows: rows };
+  }
+  function brute(m, n) {                     /* every ordered character: an independent count */
+    setup(m, n);
+    var k = L, a = new Int32Array(k), cnt = 0, i;
+    for (i = 0; i < k - 1; i++) a[i] = 1;
+    for (;;) {
+      var s = 0;
+      for (i = 0; i < k - 1; i++) s += a[i];
+      a[k - 1] = (M - s % M) % M;
+      if (a[k - 1] && hodge(a, k, Y)) cnt++;
+      i = 0;
+      while (i < k - 1 && ++a[i] === M) a[i++] = 1;
+      if (i === k - 1) break;
+    }
+    return cnt;
+  }
+  function selftest() {                      /* the same checks as `sepia selftest` */
+    var out = [], ok = 0, h, s, i, m, n, r;
+    function c(name, got, want) { var g = String(got), w = String(want), pass = g === w; out.push((pass ? 'ok' : 'FAIL') + '\t' + name + '\tgot=' + g + '\twant=' + w); if (pass) ok++; }
+    h = diamond(4, 2); c('h11_prim(quartic K3)', h[1], 19); c('h20(quartic K3)', h[0], 1);
+    h = diamond(6, 4); c('h31(sextic fourfold)', h[1], 426); c('h22_prim(sextic fourfold)', h[2], 1751);
+    for (m = 2; m <= 12; m++) for (n = 2; n <= 4; n += 2) {
+      h = diamond(m, n); s = BigInt(0); for (i = 0; i <= n; i++) s += h[i];
+      c('sum of Hodge numbers = dim H_prim(X_' + m + '^' + n + ')', s, primDim(m, n));
+    }
+    h = diamond(1999, 8); s = BigInt(0); for (i = 0; i <= 8; i++) s += h[i];
+    c('sum of Hodge numbers = dim H_prim(X_1999^8)', s, primDim(1999, 8));
+    for (m = 3; m <= 9; m++) for (n = 2; n <= 4; n += 2) c('census = brute force on X_' + m + '^' + n, census(m, n).hodge, brute(m, n));
+    [[2, 2], [3, 7], [4, 20], [5, 37], [6, 86], [8, 176]].forEach(function (p) { c('rho(X_' + p[0] + ')', 1 + census(p[0], 2).hodge, p[1]); });
+    [[6, 85], [8, 175], [10, 361], [12, 643], [14, 805], [15, 834], [18, 1657], [20, 1987], [21, 1572], [24, 3079]].forEach(function (p) {
+      c('Hodge characters of X_' + p[0] + '^2 (MMRV table)', census(p[0], 2).hodge, p[1]);
+    });
+    for (m = 2; m <= 60; m++) {
+      r = census(m, 2);
+      c('lines: rho1(X_' + m + ')', 1 + r.chars[LIN], 3 * (m - 1) * (m - 2) + 1 + (m % 2 === 0 ? 1 : 0));
+      c('lines span NS(X_' + m + ') iff gcd(m,6)=1 or m<=4', r.hodge === r.chars[LIN] ? 1 : 0, gcd(m, 6) === 1 || m <= 4 ? 1 : 0);
+    }
+    [[33, 104, 102, 1, 0, 0, 1], [39, 140, 137, 1, 2, 0, 0], [45, 245, 237, 6, 0, 1, 1], [99, 825, 822, 2, 0, 0, 1], [105, 1286, 1276, 6, 0, 2, 2]].forEach(function (j) {
+      r = census(j[0], 4);
+      c('X_' + j[0] + '^4 orbits', r.orbitsAll, j[1]);
+      c('X_' + j[0] + '^4 decomposable orbits', r.orbits[LIN] + r.orbits[DEC], j[2]);
+      c('X_' + j[0] + '^4 quasi-decomposable orbits', r.orbits[P2], j[3]);
+      c('X_' + j[0] + '^4 star-split orbits', r.orbits[ZS], j[4]);
+      c('X_' + j[0] + '^4 Aoki standard orbits', r.orbits[STD], j[5]);
+      c('X_' + j[0] + '^4 orbits beyond these', r.orbits[DARK], j[6]);
+    });
+    r = census(33, 6); c('X_33^6 dark orbits', r.orbits[DARK], 6); c('X_33^6 deep orbits', r.deep, 1);
+    var w = check(33, [1, 4, 16, 22, 25, 31]);
+    c('m=33 witness 1,4,16,22,25,31 is Hodge', w.hodge ? 1 : 0, 1);
+    c('m=33 witness is dark', w.type === 'dark' ? 1 : 0, 1);
+    out.push('selftest\t' + ok + '/' + out.length + ' passed');
+    return { ok: ok, total: out.length - 1, lines: out };
+  }
+  return { census: census, diamond: diamond, primDim: primDim, status: status, check: check, selftest: selftest, TN: TN, gcd: gcd };
+})();
+/* worker face: {id, cmd: census|sweep|selftest|check, ...} in, results out */
+if (typeof window === 'undefined' && typeof self !== 'undefined') {
+  self.onmessage = function (e) {
+    var q = e.data;
+    try {
+      if (q.cmd === 'census') self.postMessage({ id: q.id, cmd: 'census', r: SEPIA.census(q.m, q.n, true) });
+      else if (q.cmd === 'check') self.postMessage({ id: q.id, cmd: 'check', r: SEPIA.check(q.m, q.a) });
+      else if (q.cmd === 'selftest') self.postMessage({ id: q.id, cmd: 'selftest', r: SEPIA.selftest() });
+      else if (q.cmd === 'sweep') {
+        for (var m = q.from; m <= q.to; m++) {
+          var r = SEPIA.census(m, q.n, false);
+          self.postMessage({ id: q.id, cmd: 'row', r: { m: m, n: q.n, hodge: r.hodge, orbitsAll: r.orbitsAll, dark: r.chars[5], darkO: r.orbits[5], darkNew: r.darkNew, deep: r.deep, uncovered: r.uncovered, status: r.status } });
+        }
+        self.postMessage({ id: q.id, cmd: 'done' });
+      }
+    } catch (err) { self.postMessage({ id: q.id, cmd: 'error', message: String(err && err.message || err) }); }
+  };
+}
+</script>
+<script id="app">
+/* sepia app: the page around the core. State lives in S; the URL and localStorage mirror it. */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var THEMES = ['sepia', 'green', 'vfd', 'oled', 'paper'];
+  var THEME_NAMES = { sepia: 'Sepia ink', green: 'Green phosphor', vfd: 'VFD teal', oled: 'OLED white', paper: 'Paper' };
+  var CAP = { 2: 2000, 4: 240, 6: 100, 8: 52 };
+  var TO_OPTS = { 2: [100, 200, 300, 500], 4: [60, 80, 120, 160, 200], 6: [24, 36, 48, 64], 8: [16, 24, 32, 40] };
+  var TO_DEF = { 2: 200, 4: 80, 6: 36, 8: 24 };
+  var TYPES = [
+    ['linear', 'linear subspaces', 'Pairs {x, m-x} only: the class of a linear subspace (Shioda 1979, Ran 1980).'],
+    ['dec', 'joins', 'Splits into two smaller Hodge characters, each carried: Shioda\'s inductive structure.'],
+    ['p2', 'completed joins', 'Splits into two odd parts with sums s and -s; adding -s and s gives two carried characters (Shioda).'],
+    ['zsplit', 'curve products', 'Two zero-sum triples: a divisor on a product of two Fermat curves, pushed in by Shioda\'s map.'],
+    ['std', 'standard cycles', 'Aoki\'s standard character x, x+d, …, x+(p−1)d, m−px for an odd prime p = n+1 dividing m (d = m/p): carried by Aoki\'s standard cycles (1987).'],
+    ['dark', 'dark', 'None of the above. Algebraic only by deeper arguments, or not known to be algebraic.']
+  ];
+  var STATUS = {
+    lefschetz: ['Known', 'Lefschetz (1,1): every Hodge class on a surface is algebraic. The dark classes here are the ones the lines miss (Shioda 1981; Aoki and Shioda 1983 give curves for them).'],
+    classical: ['Carried', 'Linear subspaces, Shioda\'s joins and Aoki\'s standard cycles carry every Hodge class here, so the Hodge conjecture holds for this variety by Shioda 1979, Aoki 1987 and the Lefschetz (1,1) theorem.'],
+    shioda79: ['Known', 'Shioda 1979 proved the Hodge conjecture for every Fermat variety of degree at most 20.'],
+    aoki87: ['Known', 'Aoki 1987: Fermat varieties of prime-power degree, every dimension.'],
+    aoki00: ['Known', 'Aoki 2000: degrees 2^a 3^b 5^c 7^d with c or d zero, and 2p^e, every dimension.'],
+    kang16: ['Known', 'Kang 2016 proves the Hodge conjecture for Fermat fourfolds of every degree. Independent approaches also establish individual degrees.'],
+    kang16up: ['Known, given Kang 2016', 'Every dark class here splits into pieces carried by Shioda\'s joins and by Kang\'s theorem for Fermat fourfolds (2016), so the Hodge conjecture holds here. We found no published statement of this case.'],
+    prior: ['Known', 'Prior results cover every dimension in degrees below 65 except 44, 51 and 52.'],
+    lifted: ['Known', 'The deep dark classes here are pulled back from a smaller degree where the Hodge conjecture is known, and the rest are carried.'],
+    uncovered: ['Uncovered', 'No result we cite covers this variety, and some deep dark orbit is new here. That is where a proof has to do real work; it is not a claim that the case is open in every source.']
+  };
+  var NEW6 = 'We found no published statement of this case: prior results cover degrees below 65 except 44, 51 and 52, and Aoki\'s degree forms miss it.';
+  var NOTES = {
+    '4:33': 'Its one dark orbit is the witness 1,4,16,22,25,31. An explicit coherent sheaf carries it, and it can also be carried by pulling back from degree 66.',
+    '6:51': NEW6, '6:65': NEW6, '6:69': NEW6, '6:77': NEW6, '6:85': NEW6, '6:87': NEW6, '6:91': NEW6, '6:93': NEW6, '6:95': NEW6,
+    '8:51': 'Its one deep orbit, 1,4,7,19,24,34,37,40,43,46, is the darkest charge in this census: none of the constructions here carries it, even granting Kang 2016. Degree 51 is one of the three left open by prior work.'
+  };
+  var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+  var S = { m: 33, n: 4, to: TO_DEF[4], theme: 'sepia', view: 'chart', a: '', sel: -1 };
+  var R = null, CHK = null, ROWS = { 2: [], 4: [], 6: [], 8: [] }, SWEEP = { n: 0, to: 0, t0: 0, busy: false, ms: 0 };
+  var focusW = null, sweepW = null, focusId = 0, sweepSeq = 0, focusBusy = false, focusStart = 0;
+
+  /* ---------- small helpers ---------- */
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag), k;
+    if (attrs) for (k in attrs) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUB = '₀₁₂₃₄₅₆₇₈₉';
+  function sup(x) { return String(x).replace(/\d/g, function (d) { return SUP[d]; }); }
+  function sub(x) { return String(x).replace(/\d/g, function (d) { return SUB[d]; }); }
+  function commas(s) { s = String(s); var neg = s[0] === '-'; if (neg) s = s.slice(1); var o = ''; while (s.length > 3) { o = ',' + s.slice(-3) + o; s = s.slice(0, -3); } return (neg ? '-' : '') + s + o; }
+  function big(s, digits) {                  /* long integers as 4.66 × 10¹⁶ */
+    s = String(s);
+    if (s.length <= (digits || 13)) return commas(s);
+    return s[0] + '.' + s.slice(1, 3) + ' × 10' + sup(s.length - 1);
+  }
+  function pct(a, b) { if (!b) return '0%'; var p = 100 * a / b; return (p >= 10 ? p.toFixed(1) : p >= 0.01 ? p.toFixed(2) : p > 0 ? p.toExponential(1) : '0') + '%'; }
+  function variety(m, n) { return 'X' + sup(n) + sub(m); }
+  function equation(m, n) { return 'x' + sub(0) + sup(m) + ' + x' + sub(1) + sup(m) + ' + … + x' + sub(n + 1) + sup(m) + ' = 0 in P' + sup(n + 1); }
+  function clampM(m, n) { m = Math.round(Number(m)); if (!isFinite(m)) m = 33; return Math.max(2, Math.min(CAP[n], m)); }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888'; }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var toastT = 0;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, 2600); }
+  function copyText(text, what) {
+    function done() { toast('Copied ' + what + ' (' + (text.length / 1024).toFixed(1) + ' KB)'); }
+    function fallback() {
+      var ta = h('textarea', { style: 'position:fixed;left:-9999px;top:0', 'aria-hidden': 'true' }); ta.value = text;
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(ta);
+      if (ok) done(); else toast('Copy is blocked here. The report is in the browser console.'), console.log(text);
+    }
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); return; } } catch (e) { }
+    fallback();
+  }
+
+  /* ---------- URL options and preferences ---------- */
+  function readURL() {
+    var q = new URLSearchParams(location.search), p = {};
+    try { p = JSON.parse(load('sepia:prefs') || '{}') || {}; } catch (e) { p = {}; }
+    if (THEMES.indexOf(p.theme) >= 0) S.theme = p.theme;
+    var n = Number(q.get('n')); if ([2, 4, 6, 8].indexOf(n) >= 0) S.n = n;
+    S.to = TO_DEF[S.n];
+    if (q.has('m')) S.m = clampM(q.get('m'), S.n);
+    var to = Number(q.get('to')); if (to >= 4 && to <= CAP[S.n]) S.to = Math.round(to);
+    if (THEMES.indexOf(q.get('theme')) >= 0) S.theme = q.get('theme');
+    if (q.get('a')) S.a = q.get('a').replace(/[^0-9,\s-]/g, '');
+    if (q.get('view') === 'table') S.view = 'table';
+    return q;
+  }
+  function writeURL() {
+    var q = new URLSearchParams();
+    if (S.m !== 33) q.set('m', S.m);
+    if (S.n !== 4) q.set('n', S.n);
+    if (S.to !== TO_DEF[S.n]) q.set('to', S.to);
+    if (S.theme !== 'sepia') q.set('theme', S.theme);
+    if (S.view === 'table') q.set('view', 'table');
+    if (S.a) q.set('a', S.a);
+    var s = q.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) { }
+    store('sepia:prefs', JSON.stringify({ theme: S.theme }));
+  }
+
+  /* ---------- workers: one for the selected variety, one for the sweep ---------- */
+  var BLOB = null;
+  function worker(onmsg) {
+    try {
+      if (!BLOB) BLOB = URL.createObjectURL(new Blob([$('#core').textContent], { type: 'text/javascript' }));
+      var w = new Worker(BLOB);
+      w.onmessage = onmsg;
+      w.onerror = function (e) { e.preventDefault(); onmsg({ data: { id: -1, cmd: 'error', message: 'worker failed: ' + (e.message || 'unknown') } }); };
+      return w;
+    } catch (e) { return null; }
+  }
+  function direct(q, onmsg) {                /* no worker available: run on the page, one step per tick */
+    setTimeout(function () {
+      try {
+        if (q.cmd === 'census') onmsg({ data: { id: q.id, cmd: 'census', r: SEPIA.census(q.m, q.n, true) } });
+        else if (q.cmd === 'check') onmsg({ data: { id: q.id, cmd: 'check', r: SEPIA.check(q.m, q.a) } });
+        else if (q.cmd === 'selftest') onmsg({ data: { id: q.id, cmd: 'selftest', r: SEPIA.selftest() } });
+        else if (q.cmd === 'sweep') {
+          var m = q.from;
+          (function step() {
+            if (q.id !== SWEEP.id) return;
+            if (m > q.to) { onmsg({ data: { id: q.id, cmd: 'done' } }); return; }
+            var r = SEPIA.census(m, q.n, false);
+            onmsg({ data: { id: q.id, cmd: 'row', r: { m: m, n: q.n, hodge: r.hodge, orbitsAll: r.orbitsAll, dark: r.chars[5], darkO: r.orbits[5], darkNew: r.darkNew, deep: r.deep, uncovered: r.uncovered, status: r.status } } });
+            m++; setTimeout(step, 0);
+          })();
+        }
+      } catch (err) { onmsg({ data: { id: q.id, cmd: 'error', message: String(err.message || err) } }); }
+    }, 0);
+  }
+  function askFocus(q) {                     /* a newer request cancels a running one */
+    q.id = ++focusId;
+    if (focusBusy && focusW) { focusW.terminate(); focusW = null; }
+    if (!focusW) focusW = worker(onFocus);
+    focusBusy = true; focusStart = Date.now(); busyTick();
+    if (focusW) focusW.postMessage(q); else direct(q, onFocus);
+  }
+  function stopFocus() { if (focusBusy && focusW) { focusW.terminate(); focusW = null; } if (focusBusy) { focusBusy = false; focusId++; $('#busy').textContent = 'stopped'; } }
+  function busyTick() {
+    if (!focusBusy) { $('#busy').textContent = ''; return; }
+    var s = (Date.now() - focusStart) / 1000;
+    if (s > 0.4) $('#busy').textContent = 'computing ' + variety(S.m, S.n) + ' · ' + s.toFixed(1) + ' s · Esc stops';
+    setTimeout(busyTick, 200);
+  }
+  function onFocus(e) {
+    var d = e.data;
+    if (d.id !== focusId && d.id !== -1) return;
+    focusBusy = false; $('#busy').textContent = '';
+    if (d.cmd === 'census') { R = d.r; addRow(R); renderSummary(); renderDark(); drawSweep(); }
+    else if (d.cmd === 'error') showError(d.message);
+    titleUpdate();
+  }
+  function addRow(r) {
+    ROWS[r.n][r.m] = r.dark !== undefined && r.darkO !== undefined ? r :
+      { m: r.m, n: r.n, hodge: r.hodge, orbitsAll: r.orbitsAll, dark: r.chars[5], darkO: r.orbits[5], darkNew: r.darkNew, deep: r.deep, uncovered: r.uncovered, status: r.status };
+  }
+  function startSweep() {
+    var rows = ROWS[S.n], from = 2;
+    while (from <= S.to && rows[from]) from++;
+    if (sweepW && SWEEP.busy && SWEEP.n === S.n && SWEEP.to >= S.to) return;
+    if (sweepW) { sweepW.terminate(); sweepW = null; }
+    SWEEP.busy = false;
+    if (from > S.to) { progress(); drawSweep(); return; }
+    SWEEP = { id: ++sweepSeq, n: S.n, to: S.to, t0: Date.now(), busy: true, ms: 0 };
+    var q = { id: SWEEP.id, cmd: 'sweep', n: S.n, from: from, to: S.to };
+    sweepW = worker(onSweep);
+    if (sweepW) sweepW.postMessage(q); else direct(q, onSweep);
+    progress();
+  }
+  var drawT = 0;
+  function onSweep(e) {
+    var d = e.data;
+    if (d.id !== SWEEP.id) return;
+    if (d.cmd === 'row') { ROWS[d.r.n][d.r.m] = d.r; if (!drawT) drawT = requestAnimationFrame(function () { drawT = 0; drawSweep(); progress(); }); }
+    else if (d.cmd === 'done') { SWEEP.busy = false; SWEEP.ms = Date.now() - SWEEP.t0; progress(); drawSweep(); }
+    else if (d.cmd === 'error') { SWEEP.busy = false; $('#prog').textContent = 'sweep stopped: ' + d.message; }
+  }
+  function progress() {
+    var rows = ROWS[S.n], have = 0, last = 1;
+    for (var m = 2; m <= S.to; m++) if (rows[m]) { have++; last = m; }
+    var total = S.to - 1, el = $('#prog');
+    if (SWEEP.busy && SWEEP.n === S.n) el.textContent = 'computing m = ' + Math.min(last + 1, S.to) + ' of ' + S.to + ' · ' + ((Date.now() - SWEEP.t0) / 1000).toFixed(1) + ' s';
+    else el.textContent = have >= total ? total + ' degrees, m = 2 to ' + S.to + (SWEEP.ms ? ' · ' + (SWEEP.ms / 1000).toFixed(1) + ' s' : '') : have + ' of ' + total + ' degrees';
+  }
+
+  /* ---------- the selected variety ---------- */
+  function showError(msg) { var s = clear($('#status')); s.appendChild(h('span', { class: 'err', text: msg })); }
+  function renderSummary() {
+    var r = R, m = S.m, n = S.n;
+    $('#title').textContent = variety(m, n);
+    $('#eq').textContent = equation(m, n);
+    renderDiamond();
+    if (!r || r.m !== m || r.n !== n) {
+      ['#tH', '#tP', '#tD'].forEach(function (k) { $(k).textContent = '…'; });
+      $('#tPs').textContent = 'of the primitive classes'; $('#tDs').textContent = 'dark';
+      clear($('#bar')); clear($('#legend')); clear($('#status')).appendChild(h('span', { class: 'muted', text: 'counting…' }));
+      return;
+    }
+    $('#tH').textContent = big(r.hodge, 10);
+    $('#tP').textContent = pct(r.hodge, Number(r.primitive));
+    $('#tPs').textContent = 'of ' + big(r.primitive) + ' primitive classes';
+    $('#tD').textContent = big(r.chars[5], 10);
+    var dO = r.orbits[5];
+    $('#tDs').textContent = 'dark · ' + dO + (dO === 1 ? ' orbit' : ' orbits') + (dO ? ', ' + r.darkNew + ' new' : '') + (dO && n >= 6 ? ', ' + r.deep + ' deep' : '');
+    var bar = clear($('#bar')), lg = clear($('#legend'));
+    TYPES.forEach(function (t, i) {
+      if (r.chars[i] > 0) bar.appendChild(h('div', { style: 'flex:' + r.chars[i] + ' 1 0;background:var(--c' + COL[i] + ')', title: t[1] + ': ' + commas(r.chars[i]) + ' classes, ' + r.orbits[i] + ' orbits', 'data-i': i }));
+    });
+    lg.appendChild(h('span')); lg.appendChild(h('span', { class: 'hd', text: 'carried by' }));
+    lg.appendChild(h('span', { class: 'hd num', text: 'classes' })); lg.appendChild(h('span', { class: 'hd num', text: 'orbits' }));
+    TYPES.forEach(function (t, i) {
+      var dim = r.chars[i] ? '' : 'opacity:.45';
+      lg.appendChild(h('span', { class: 'sw', style: 'background:var(--c' + COL[i] + ');' + dim }));
+      lg.appendChild(h('span', { style: dim, title: t[2], text: t[1] }));
+      lg.appendChild(h('span', { class: 'num', style: dim, text: commas(r.chars[i]) }));
+      lg.appendChild(h('span', { class: 'num', style: dim, text: commas(r.orbits[i]) }));
+    });
+    var st = STATUS[statusKey(r)] || ['', ''], box = clear($('#status'));
+    box.appendChild(h('b', { text: st[0] + '. ' }));
+    box.appendChild(document.createTextNode(st[1]));
+    if (NOTES[n + ':' + m]) box.appendChild(h('div', { class: 'muted', style: 'margin-top:4px', text: NOTES[n + ':' + m] }));
+  }
+  var COL = [0, 1, 2, 3, 5, 4];                /* type -> palette slot: dark keeps pink */
+  function statusKey(r) { return r.status === 'kang16' && r.n >= 6 ? 'kang16up' : r.status; }
+  function renderDiamond() {
+    var box = clear($('#diamond')), hs;
+    try { hs = SEPIA.diamond(S.m, S.n); } catch (e) { return; }
+    hs.forEach(function (v, q) {
+      var mid = 2 * q === S.n;
+      box.appendChild(h('div', { class: mid ? 'mid' : '', title: 'h(' + (S.n - q) + ',' + q + ') of the primitive middle cohomology: ' + commas(v.toString()) }, [
+        h('small', { text: 'h(' + (S.n - q) + ',' + q + ')' }), big(v.toString(), 9),
+        mid && R && R.m === S.m && R.n === S.n ? h('small', { text: 'Hodge ' + big(String(R.hodge), 9) }) : null
+      ]));
+    });
+  }
+  function renderDark() {
+    var box = clear($('#darklist')), r = R;
+    if (!r || r.m !== S.m || r.n !== S.n) return;
+    $('#darkcount').textContent = r.orbits[5] ? '· ' + r.orbits[5] : '';
+    if (!r.dark.length) {
+      box.appendChild(h('p', { class: 'muted', text: r.n === 2 ? 'None. Lines and Aoki\'s standard curves carry every Hodge class on this surface.' : 'None. Linear subspaces, Shioda\'s joins and Aoki\'s standard cycles carry every Hodge class here.' }));
+      return;
+    }
+    r.dark.slice(0, 150).forEach(function (d) {
+      var g = d.a.reduce(function (x, y) { return SEPIA.gcd(x, y); }, r.m);
+      box.appendChild(h('button', { onclick: function () { $('#ia').value = d.a.join(','); runCheck(); var e = $('#insp'); if (e.scrollIntoView) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } }, [
+        d.a.join(','), h('small', { text: (d.isNew ? 'new' : 'from degree ' + d.from) + (d.deep ? ' · deep' : '') + (d.uncovered ? ' · uncovered' : '') + ' · ' + commas(d.lines) + ' classes' })
+      ]));
+    });
+    if (r.dark.length > 150) box.appendChild(h('p', { class: 'muted', text: '+' + (r.dark.length - 150) + ' more. Copy the report (C) for all of them.' }));
+  }
+
+  /* ---------- the inspector ---------- */
+  function runCheck() {
+    var txt = $('#ia').value.trim();
+    S.a = txt.replace(/\s+/g, ''); writeURL();
+    if (!txt) { CHK = null; renderCheck(); return; }
+    try { CHK = SEPIA.check(S.m, txt.split(/[\s,;]+/).filter(Boolean)); } catch (e) { CHK = { err: e.message }; }
+    renderCheck();
+  }
+  function renderCheck() {
+    var out = clear($('#io')), c = CHK;
+    if (!c) { out.appendChild(h('p', { class: 'muted', text: 'Type a character for degree m = ' + S.m + ': nonzero entries mod m that add up to a multiple of m, two to ten of them in pairs. Or tap a dark orbit above.' })); return; }
+    if (c.err) { out.appendChild(h('p', { class: 'err', text: c.err })); return; }
+    var head = variety(c.m, c.n) + ' · ' + c.a.join(',') + ': ';
+    if (!c.hodge) out.appendChild(h('p', {}, [head, h('b', { text: 'not a Hodge class.' }), ' Some unit t moves it off |t·a| = ' + c.want + ' (marked below).']));
+    else {
+      var i = TYPES.map(function (t) { return t[0]; }).indexOf(c.type), t = TYPES[i];
+      if (c.type === 'dark') out.appendChild(h('p', {}, [head, 'a Hodge class, and ', h('b', { style: 'color:var(--c4)', text: 'dark' }), ': linear subspaces, Shioda\'s joins and Aoki\'s standard cycles do not carry it.' +
+        (c.n >= 6 ? (c.deep ? ' It stays dark even when Kang\'s theorem (2016) carries every fourfold piece: deep.' : ' Once Kang\'s theorem (2016) carries the fourfold pieces, the joins carry it.') : '')]));
+      else out.appendChild(h('p', {}, [head, 'a Hodge class, carried by ', h('b', { style: 'color:var(--c' + COL[i] + ')', text: t[1] }), '. ', t[2]]));
+      if (c.split) {
+        var a1 = c.split[0], a2 = c.split[1], s = a1.reduce(function (x, y) { return x + y; }, 0) % c.m, txt = a1.join(',') + ' | ' + a2.join(',');
+        if (c.type === 'p2') txt += '   completed: ' + a1.concat([c.m - s]).join(',') + ' and ' + a2.concat([s]).join(',');
+        out.appendChild(h('p', { class: 'muted', text: 'split ' + txt }));
+      }
+      var g = c.a.reduce(function (x, y) { return SEPIA.gcd(x, y); }, c.m);
+      out.appendChild(h('p', { class: 'muted', text: g === 1 ? 'New at degree ' + c.m + ': not pulled back from a smaller Fermat variety.' : 'Pulled back from degree ' + (c.m / g) + ' (every entry is a multiple of ' + g + ').' }));
+    }
+    var tb = h('tbody'), rows = c.rows.slice(0, 2000);
+    rows.forEach(function (r) { tb.appendChild(h('tr', {}, [h('td', { text: r.t }), h('td', { style: 'text-align:left', text: r.ta.join(',') }), h('td', { class: r.abs !== c.want ? 'bad' : '', text: r.abs })])); });
+    out.appendChild(h('div', { class: 'tbox' }, [h('table', {}, [h('thead', {}, [h('tr', {}, [h('th', { text: 'unit t' }), h('th', { style: 'text-align:left', text: 't·a, sorted' }), h('th', { text: '|t·a|' })])]), tb])]));
+    out.appendChild(h('p', { class: 'muted', text: 'A Hodge class needs |t·a| = (sum of t·a mod m)/m = n/2 + 1 = ' + c.want + ' for every unit t mod ' + c.m + ' (' + c.rows.length + ' units).' }));
+  }
+
+  /* ---------- the sweep: dark orbits across degrees ---------- */
+  var HOVER = -1;
+  function niceTicks(max) {
+    var raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / p, step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p, t = [];
+    step = Math.max(1, Math.round(step));
+    for (var v = 0; v < max + step; v += step) t.push(v);
+    if (t.length < 2) t.push(step);
+    return t;
+  }
+  function geom() {
+    var cv = $('#cv'), W = cv.parentNode.clientWidth, H = cv.parentNode.clientHeight, rows = ROWS[S.n], max = 1;
+    for (var m = 2; m <= S.to; m++) if (rows[m]) max = Math.max(max, rows[m].darkO);
+    var ticks = niceTicks(max), ymax = ticks[ticks.length - 1], pl = 14 + 7.5 * String(ymax).length;
+    return { W: W, H: H, x0: pl, x1: W - 10, y0: 10, y1: H - 26, lo: 2, hi: S.to, ticks: ticks, ymax: ymax };
+  }
+  function mAt(G, x) { var n = G.hi - G.lo + 1, i = Math.floor((x - G.x0) / ((G.x1 - G.x0) / n)); return i < 0 || i >= n ? -1 : G.lo + i; }
+  function drawSweep() {
+    if (S.view === 'table') { renderTable(); return; }
+    var cv = $('#cv'), G = geom(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (G.W < 20 || G.H < 20) return;
+    if (cv.width !== Math.round(G.W * dpr) || cv.height !== Math.round(G.H * dpr)) { cv.width = Math.round(G.W * dpr); cv.height = Math.round(G.H * dpr); }
+    var g = cv.getContext('2d'), rows = ROWS[S.n], N = G.hi - G.lo + 1, band = (G.x1 - G.x0) / N;
+    var bw = band >= 4 ? Math.max(1, band - 2) : Math.max(1, band), ys = function (v) { return G.y1 - (G.y1 - G.y0) * v / G.ymax; };
+    var ink = css('--ink'), dim = css('--dim'), line = css('--line'), acc = css('--accent'), cNew = css('--c4'), cOld = css('--c6');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, G.W, G.H);
+    g.font = '11px ' + css('--font'); g.textBaseline = 'middle';
+    if (S.m >= G.lo && S.m <= G.hi) { g.globalAlpha = 0.2; g.fillStyle = acc; g.fillRect(G.x0 + (S.m - G.lo) * band, G.y0, Math.max(band, 2), G.y1 - G.y0); g.globalAlpha = 1; }
+    G.ticks.forEach(function (v) {
+      var y = Math.round(ys(v)) + 0.5;
+      g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(G.x0, y); g.lineTo(G.x1, y); g.stroke();
+      g.fillStyle = dim; g.textAlign = 'right'; g.fillText(String(v), G.x0 - 6, y);
+    });
+    var any = 0, have = 0;
+    for (var m = G.lo; m <= G.hi; m++) {
+      var r = rows[m]; if (!r) continue; have++;
+      if (!r.darkO) continue; any++;
+      var x = G.x0 + (m - G.lo) * band + (band - bw) / 2, yN = ys(r.darkNew), yA = ys(r.darkO);
+      g.fillStyle = cNew; g.fillRect(x, yN, bw, G.y1 - yN);
+      if (r.darkO > r.darkNew) { g.fillStyle = cOld; g.fillRect(x, yA, bw, Math.max(1, yN - yA - (band >= 4 && r.darkNew ? 2 : 0))); }
+    }
+    var step = [1, 2, 5, 10, 20, 25, 50, 100, 200].filter(function (s) { return s * band >= 34; })[0] || 500;
+    g.fillStyle = dim; g.textAlign = 'center'; g.textBaseline = 'top';
+    for (m = Math.ceil(G.lo / step) * step; m <= G.hi; m += step) g.fillText(String(m), G.x0 + (m - G.lo + 0.5) * band, G.y1 + 6);
+    g.strokeStyle = dim; g.beginPath(); g.moveTo(G.x0, G.y1 + 0.5); g.lineTo(G.x1, G.y1 + 0.5); g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = dim;
+    if (!have) g.fillText('computing…', (G.x0 + G.x1) / 2, (G.y0 + G.y1) / 2);
+    else if (!any && !SWEEP.busy) g.fillText('no dark classes for m = 2 to ' + G.hi, (G.x0 + G.x1) / 2, (G.y0 + G.y1) / 2);
+    if (HOVER >= G.lo && HOVER <= G.hi) {
+      g.strokeStyle = ink; g.lineWidth = 1; g.strokeRect(G.x0 + (HOVER - G.lo) * band + 0.5, G.y0 + 0.5, Math.max(band - 1, 1), G.y1 - G.y0 - 1);
+    }
+  }
+  function tip(x, y) {
+    var t = $('#tip'), G = geom(), m = mAt(G, x);
+    HOVER = m; drawSweep();
+    if (m < 0) { t.style.display = 'none'; return; }
+    var r = ROWS[S.n][m], st = r ? (STATUS[statusKey(r)] || ['', ''])[0] : '';
+    clear(t).appendChild(h('b', { text: variety(m, S.n) }));
+    t.appendChild(h('div', { text: r ? commas(r.hodge) + ' Hodge classes' : 'not computed yet' }));
+    if (r) {
+      t.appendChild(h('div', {}, [h('i', { style: 'display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c4)' }), 'new dark orbits ' + r.darkNew]));
+      t.appendChild(h('div', {}, [h('i', { style: 'display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c6)' }), 'lifted dark orbits ' + (r.darkO - r.darkNew)]));
+      if (S.n >= 6 && r.darkO) t.appendChild(h('div', { text: 'deep orbits ' + r.deep + ', uncovered ' + r.uncovered }));
+      t.appendChild(h('div', { class: 'muted', text: r.status + (st ? ' · ' + st : '') }));
+    }
+    t.style.display = 'block';
+    var bx = t.parentNode.clientWidth, tw = t.offsetWidth, th = t.offsetHeight, left = x + 14, top = Math.max(4, y - th - 8);
+    if (left + tw > bx - 4) left = Math.max(4, x - tw - 14);
+    t.style.left = left + 'px'; t.style.top = top + 'px';
+  }
+  function renderTable() {
+    var tb = clear($('#tbody')), rows = ROWS[S.n];
+    for (var m = 2; m <= S.to; m++) {
+      var r = rows[m]; if (!r) continue;
+      (function (m, r) {
+        tb.appendChild(h('tr', { class: m === S.m ? 'sel' : '', onclick: function () { setM(m); } }, [
+          h('td', { text: m }), h('td', { text: commas(r.hodge) }), h('td', { text: commas(r.orbitsAll) }),
+          h('td', { text: r.darkO }), h('td', { text: r.darkNew }), h('td', { text: S.n >= 6 ? r.deep : '–' }), h('td', { style: 'text-align:left', text: r.status })
+        ]));
+      })(m, r);
+    }
+  }
+  function setView(v) {
+    S.view = v; writeURL();
+    $('#chartwrap').style.display = v === 'table' ? 'none' : '';
+    $('#tablewrap').style.display = v === 'table' ? '' : 'none';
+    $('#viewbtn').textContent = v === 'table' ? 'Chart' : 'Table';
+    $('#viewbtn').setAttribute('aria-pressed', v === 'table' ? 'true' : 'false');
+    drawSweep();
+  }
+
+  /* ---------- controls ---------- */
+  var censusT = 0;
+  function requestCensus() { clearTimeout(censusT); censusT = setTimeout(function () { askFocus({ cmd: 'census', m: S.m, n: S.n }); }, 90); }
+  function clearInspector() { S.a = ''; CHK = null; $('#ia').value = ''; renderCheck(); }
+  function setM(m) {
+    m = clampM(m, S.n);
+    $('#m').value = m;
+    if (m === S.m) return;
+    S.m = m; clearInspector(); writeURL();
+    renderSummary(); clear($('#darklist')); $('#darkcount').textContent = ''; drawSweep(); titleUpdate();
+    requestCensus();
+  }
+  function setN(n) {
+    if (n === S.n) return;
+    S.n = n; S.to = TO_DEF[n]; S.m = clampM(S.m, n); $('#m').value = S.m; $('#m').max = CAP[n];
+    document.querySelectorAll('[data-n]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-n')) === n ? 'true' : 'false'); });
+    fillTo(); clearInspector(); writeURL();
+    renderSummary(); clear($('#darklist')); $('#darkcount').textContent = ''; titleUpdate();
+    requestCensus(); startSweep(); drawSweep(); progress();
+  }
+  function fillTo() {
+    var sel = clear($('#to')), opts = TO_OPTS[S.n].slice();
+    if (opts.indexOf(S.to) < 0) { opts.push(S.to); opts.sort(function (a, b) { return a - b; }); }
+    opts.forEach(function (v) { var o = h('option', { value: v, text: 'm ≤ ' + v }); if (v === S.to) o.selected = true; sel.appendChild(o); });
+  }
+  function setTo(v) { S.to = Number(v); writeURL(); startSweep(); drawSweep(); progress(); }
+  function repeat(el, act) {                 /* tap, or hold to repeat */
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault(); act();
+      var t = setTimeout(function rep() { act(); t = setTimeout(rep, 90); }, 420);
+      function stop() { clearTimeout(t); removeEventListener('pointerup', stop); removeEventListener('pointercancel', stop); }
+      addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
+    });
+    el.addEventListener('click', function (e) { if (e.detail === 0) act(); });   /* Enter or Space */
+  }
+  function titleUpdate() {
+    var r = R && R.m === S.m && R.n === S.n ? R : null;
+    document.title = variety(S.m, S.n) + ' · ' + (r ? r.orbits[5] + (r.orbits[5] === 1 ? ' dark orbit' : ' dark orbits') : '…') + ' · Sepia';
+  }
+
+  /* ---------- overlays ---------- */
+  var OPEN = '';
+  function openOv(id) { closeAll(); OPEN = id; var o = $('#' + id); o.classList.add('open'); var b = o.querySelector('.close'); if (b) b.focus(); }
+  function closeAll() { if (!OPEN) return false; $('#' + OPEN).classList.remove('open'); OPEN = ''; return true; }
+  function applyTheme(t) {
+    S.theme = t; document.documentElement.setAttribute('data-skin', t); writeURL();
+    document.querySelectorAll('#swatches button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-skin') === t ? 'true' : 'false'); });
+    drawSweep();
+  }
+  function runSelftest() {
+    openOv('self'); $('#selfsum').textContent = 'running…'; $('#selfout').textContent = '';
+    var w = worker(function (e) {
+      var d = e.data; if (w) w.terminate();
+      if (d.cmd === 'selftest') renderSelftest(d.r); else $('#selfsum').textContent = 'error: ' + d.message;
+    });
+    if (w) w.postMessage({ id: 0, cmd: 'selftest' }); else setTimeout(function () { renderSelftest(SEPIA.selftest()); }, 30);
+  }
+  function renderSelftest(res) {
+    $('#selfsum').textContent = res.ok + '/' + res.total + ' passed' + (res.ok === res.total ? '' : ' — see FAIL lines');
+    $('#selfout').textContent = res.lines.join('\n');
+  }
+
+  /* ---------- report: the same text for Copy and for ?out=text ---------- */
+  function reportText(r, chk) {
+    var o = [], n = r.n, m = r.m, hs = SEPIA.diamond(m, n), rows = ROWS[n];
+    o.push('sepia\tX_' + m + '^' + n + ': x_0^' + m + ' + ... + x_' + (n + 1) + '^' + m + ' = 0 in P^' + (n + 1));
+    o.push('primitive\t' + r.primitive);
+    o.push('hodge_numbers\t' + hs.map(String).join(' ') + '\th^(n-q,q) of the primitive middle cohomology, q = 0..n');
+    o.push('hodge\t' + r.hodge + '\t' + pct(r.hodge, Number(r.primitive)) + ' of primitive\t' + r.orbitsAll + ' Galois orbits');
+    o.push('carrier\tclasses\torbits');
+    TYPES.forEach(function (t, i) { o.push(t[0] + '\t' + r.chars[i] + '\t' + r.orbits[i]); });
+    o.push('dark_new_orbits\t' + r.darkNew);
+    if (n >= 6) o.push('deep_orbits\t' + r.deep + '\tdark even when Kang 2016 carries every fourfold piece');
+    if (n >= 6) o.push('uncovered_orbits\t' + r.uncovered + '\tdeep and new, or pulled back from a degree no cited result covers');
+    o.push('status\t' + r.status + '\t' + (STATUS[statusKey(r)] || ['', ''])[1] + (NOTES[n + ':' + m] ? ' ' + NOTES[n + ':' + m] : ''));
+    if (r.dark.length) {
+      o.push(''); o.push('dark_orbit\tfrom\tnew\tdeep\tuncovered\tclasses');
+      r.dark.forEach(function (d) { o.push(d.a.join(',') + '\t' + d.from + '\t' + (d.isNew ? 1 : 0) + '\t' + (d.deep ? 1 : 0) + '\t' + (d.uncovered ? 1 : 0) + '\t' + d.lines); });
+    }
+    var have = [];
+    for (var k = 2; k <= S.to; k++) if (rows[k]) have.push(rows[k]);
+    if (have.length) {
+      o.push(''); o.push('m\tn\thodge\torbits\tdark_o\tdark_new_o\tdeep_o\tuncovered_o\tstatus');
+      have.forEach(function (x) { o.push([x.m, x.n, x.hodge, x.orbitsAll, x.darkO, x.darkNew, x.deep, x.uncovered, x.status].join('\t')); });
+    }
+    if (chk) {
+      o.push('');
+      if (chk.err) o.push('check\terror\t' + chk.err);
+      else {
+        o.push('check\t' + chk.a.join(',') + '\t' + (chk.hodge ? 'hodge\t' + chk.type + (chk.deep ? '\tdeep' : '') : 'not_hodge'));
+        if (chk.split) o.push('split\t' + chk.split[0].join(',') + ' | ' + chk.split[1].join(','));
+      }
+    }
+    return o.join('\n') + '\n';
+  }
+  function copyReport() {
+    if (!R || R.m !== S.m || R.n !== S.n) { toast('Still counting. Try again in a moment.'); return; }
+    copyText(reportText(R, CHK), 'report');
+  }
+  function agentText(q) {                    /* ?out=text: plain text for agents, computed on the page */
+    var text;
+    try {
+      var r = SEPIA.census(S.m, S.n, true), chk = null;
+      if (q.has('to')) for (var m = 2; m <= S.to; m++) addRow(m === S.m ? r : SEPIA.census(m, S.n, false));
+      addRow(r);
+      if (S.a) { try { chk = SEPIA.check(S.m, S.a.split(/[\s,;]+/).filter(Boolean)); } catch (e) { chk = { err: e.message }; } }
+      text = reportText(r, chk);
+    } catch (e) { text = 'error\t' + e.message + '\n'; }
+    document.body.textContent = '';
+    document.body.appendChild(h('pre', { style: 'white-space:pre-wrap;margin:8px', text: text }));
+    document.title = 'sepia X_' + S.m + '^' + S.n;
+  }
+
+  /* ---------- keys and wiring ---------- */
+  document.addEventListener('keydown', function (e) {
+    var tag = e.target && e.target.tagName, typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+    if (e.key === 'Escape') { if (!closeAll()) { stopFocus(); if (typing) e.target.blur(); } e.preventDefault(); return; }
+    if (e.key === 'F1') { e.preventDefault(); openOv('help'); return; }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (OPEN === 'theme' && /^Arrow/.test(e.key)) {
+      var i = THEMES.indexOf(S.theme) + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1);
+      applyTheme(THEMES[(i + THEMES.length) % THEMES.length]); e.preventDefault(); return;
+    }
+    if (OPEN) return;
+    switch (e.key) {
+      case 'ArrowLeft': setM(S.m - (e.shiftKey ? 10 : 1)); break;
+      case 'ArrowRight': setM(S.m + (e.shiftKey ? 10 : 1)); break;
+      case 'ArrowUp': setN(S.n === 8 ? 2 : S.n + 2); break;
+      case 'ArrowDown': setN(S.n === 2 ? 8 : S.n - 2); break;
+      case 'h': case '?': openOv('help'); break;
+      case 'i': $('#ia').focus(); break;
+      case 'v': setView(S.view === 'table' ? 'chart' : 'table'); break;
+      case 't': openOv('theme'); break;
+      case 's': runSelftest(); break;
+      case 'c': copyReport(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  function wire() {
+    document.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { setN(Number(b.getAttribute('data-n'))); }); });
+    repeat($('#mdec'), function () { setM(S.m - 1); });
+    repeat($('#minc'), function () { setM(S.m + 1); });
+    $('#m').addEventListener('change', function () { setM($('#m').value); });
+    $('#m').addEventListener('keydown', function (e) { if (e.key === 'Enter') { setM($('#m').value); e.target.blur(); } });
+    $('#to').addEventListener('change', function () { setTo($('#to').value); });
+    $('#viewbtn').addEventListener('click', function () { setView(S.view === 'table' ? 'chart' : 'table'); });
+    $('#ib').addEventListener('click', runCheck);
+    $('#ia').addEventListener('keydown', function (e) { if (e.key === 'Enter') runCheck(); });
+    var cv = $('#cv');
+    cv.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); tip(e.clientX - b.left, e.clientY - b.top); });
+    cv.addEventListener('pointerleave', function () { HOVER = -1; $('#tip').style.display = 'none'; drawSweep(); });
+    cv.addEventListener('click', function (e) { var b = cv.getBoundingClientRect(), x = e.clientX - b.left, m = mAt(geom(), x); if (m > 0) { setM(m); tip(x, e.clientY - b.top); } });
+    document.querySelectorAll('[data-act]').forEach(function (b) {
+      var a = b.getAttribute('data-act'), f = {
+        help: function () { openOv('help'); }, prev: function () { setM(S.m - 1); }, next: function () { setM(S.m + 1); },
+        dim: function () { setN(S.n === 8 ? 2 : S.n + 2); }, insp: function () { $('#ia').focus(); },
+        view: function () { setView(S.view === 'table' ? 'chart' : 'table'); }, theme: function () { openOv('theme'); },
+        test: runSelftest, copy: copyReport, close: closeAll
+      }[a];
+      if (a === 'prev' || a === 'next') repeat(b, f); else if (f) b.addEventListener('click', f);
+    });
+    document.querySelectorAll('.ov').forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o) closeAll(); }); });
+    var sw = $('#swatches');
+    THEMES.forEach(function (t) {
+      sw.appendChild(h('button', { 'data-skin': t, 'aria-pressed': t === S.theme ? 'true' : 'false', onclick: function () { applyTheme(t); } }, [THEME_NAMES[t], h('i')]));
+    });
+    var raf = 0;
+    function redraw() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawSweep(); }); }
+    if (window.ResizeObserver) new ResizeObserver(redraw).observe($('#chartwrap')); else addEventListener('resize', redraw);
+  }
+
+  /* ---------- boot ---------- */
+  var q = readURL();
+  window.sepia = {
+    census: function (m, n) { return SEPIA.census(m, n, true); }, check: SEPIA.check, selftest: SEPIA.selftest,
+    diamond: function (m, n) { return SEPIA.diamond(m, n).map(String); }, report: function () { return R ? reportText(R, CHK) : ''; },
+    state: function () { return { m: S.m, n: S.n, to: S.to, theme: S.theme }; }
+  };
+  if (q.get('out') === 'text') { agentText(q); return; }
+  document.documentElement.setAttribute('data-skin', S.theme);
+  wire();
+  document.querySelectorAll('[data-n]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-n')) === S.n ? 'true' : 'false'); });
+  $('#m').value = S.m; $('#m').max = CAP[S.n];
+  fillTo(); setView(S.view);
+  if (S.a) { $('#ia').value = S.a; runCheck(); } else renderCheck();
+  renderSummary(); titleUpdate();
+  askFocus({ cmd: 'census', m: S.m, n: S.n });
+  startSweep();
+})();
+</script>
+</body>
+</html>

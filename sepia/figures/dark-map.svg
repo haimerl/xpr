@@ -1,0 +1,435 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 973 266" width="973" height="266" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">
+<rect width="973" height="266" fill="#000"/>
+<text x="62" y="24" fill="#ffb454" font-size="15">Where the dark classes are: Fermat varieties Xⁿₘ, degree m = 2 to 100</text>
+<text x="62" y="42" fill="#9a7f5e">each cell is one variety; dimension n by row</text>
+<text x="8" y="73" fill="#e8c79a">n = 2</text>
+<rect x="63" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_2: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="72" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_3: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="81" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_4: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="90" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_5: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="99" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_6: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="108" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_7: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="117" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_8: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="126" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_9: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="135" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_10: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="144" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_11: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="153" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_12: 5 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="162" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_13: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="171" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_14: 3 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="180" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_15: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="189" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_16: 3 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="198" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_17: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="207" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_18: 6 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="216" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_19: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="225" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_20: 8 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="234" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_21: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="243" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_22: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="252" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_23: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="261" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_24: 16 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="270" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_25: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="279" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_26: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="288" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_27: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="297" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_28: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="306" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_29: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="315" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_30: 21 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="324" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_31: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="333" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_32: 5 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="342" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_33: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="351" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_34: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="360" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_35: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="369" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_36: 14 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="378" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_37: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="387" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_38: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="396" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_39: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="405" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_40: 13 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="414" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_41: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="423" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_42: 23 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="432" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_43: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="441" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_44: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="450" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_45: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="459" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_46: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="468" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_47: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="477" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_48: 22 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="486" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_49: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="495" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_50: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="504" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_51: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="513" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_52: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="522" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_53: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="531" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_54: 8 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="540" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_55: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="549" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_56: 10 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="558" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_57: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="567" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_58: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="576" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_59: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="585" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_60: 56 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="594" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_61: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="603" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_62: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="612" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_63: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="621" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_64: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="630" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_65: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="639" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_66: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="648" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_67: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="657" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_68: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="666" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_69: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="675" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_70: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="684" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_71: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="693" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_72: 28 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="702" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_73: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="711" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_74: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="720" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_75: 1 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="729" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_76: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="738" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_77: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="747" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_78: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="756" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_79: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="765" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_80: 17 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="774" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_81: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="783" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_82: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="792" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_83: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="801" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_84: 39 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="810" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_85: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="819" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_86: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="828" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_87: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="837" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_88: 7 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="846" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_89: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="855" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_90: 29 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="864" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_91: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="873" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_92: 4 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="882" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_93: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="891" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_94: 2 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="900" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_95: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="909" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_96: 26 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="918" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_97: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="927" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_98: 5 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="936" y="58" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^2_99: 0 dark orbits, 0 deep, lefschetz</title></rect>
+<rect x="945" y="58" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^2_100: 12 dark orbits, 0 deep, lefschetz</title></rect>
+<text x="8" y="101" fill="#e8c79a">n = 4</text>
+<rect x="63" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_2: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="72" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_3: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="81" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_4: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="90" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_5: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="99" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_6: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="108" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_7: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="117" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_8: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="126" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_9: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="135" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_10: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="144" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_11: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="153" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_12: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="162" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_13: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="171" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_14: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="180" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_15: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="189" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_16: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="198" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_17: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="207" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_18: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="216" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_19: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="225" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_20: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="234" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_21: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="243" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_22: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="252" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_23: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="261" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_24: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="270" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_25: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="279" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_26: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="288" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_27: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="297" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_28: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="306" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_29: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="315" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_30: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="324" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_31: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="333" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_32: 1 dark orbits, 0 deep, aoki87</title></rect>
+<rect x="342" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_33: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="351" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_34: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="360" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_35: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="369" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_36: 8 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="378" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_37: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="387" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_38: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="396" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_39: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="405" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_40: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="414" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_41: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="423" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_42: 1 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="432" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_43: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="441" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_44: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="450" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_45: 1 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="459" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_46: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="468" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_47: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="477" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_48: 12 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="486" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_49: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="495" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_50: 2 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="504" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_51: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="513" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_52: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="522" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_53: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="531" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_54: 18 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="540" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_55: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="549" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_56: 7 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="558" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_57: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="567" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_58: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="576" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_59: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="585" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_60: 8 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="594" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_61: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="603" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_62: 1 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="612" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_63: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="621" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_64: 2 dark orbits, 0 deep, aoki87</title></rect>
+<rect x="630" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_65: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="639" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_66: 23 dark orbits, 0 deep, kang16</title></rect>
+<rect x="648" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_67: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="657" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_68: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="666" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_69: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="675" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_70: 4 dark orbits, 0 deep, kang16</title></rect>
+<rect x="684" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_71: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="693" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_72: 27 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="702" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_73: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="711" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_74: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="720" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_75: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="729" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_76: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="738" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_77: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="747" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_78: 38 dark orbits, 0 deep, kang16</title></rect>
+<rect x="756" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_79: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="765" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_80: 3 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="774" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_81: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="783" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_82: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="792" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_83: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="801" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_84: 25 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="810" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_85: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="819" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_86: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="828" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_87: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="837" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_88: 2 dark orbits, 0 deep, kang16</title></rect>
+<rect x="846" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_89: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="855" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_90: 22 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="864" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_91: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="873" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_92: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="882" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_93: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="891" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_94: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="900" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_95: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="909" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_96: 34 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="918" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_97: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="927" y="86" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^4_98: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="936" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_99: 1 dark orbits, 0 deep, kang16</title></rect>
+<rect x="945" y="86" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^4_100: 3 dark orbits, 0 deep, aoki00</title></rect>
+<text x="8" y="129" fill="#e8c79a">n = 6</text>
+<rect x="63" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_2: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="72" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_3: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="81" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_4: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="90" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_5: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="99" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_6: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="108" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_7: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="117" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_8: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="126" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_9: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="135" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_10: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="144" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_11: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="153" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_12: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="162" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_13: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="171" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_14: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="180" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_15: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="189" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_16: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="198" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_17: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="207" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_18: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="216" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_19: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="225" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_20: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="234" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_21: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="243" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_22: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="252" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_23: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="261" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_24: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="270" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_25: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="279" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_26: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="288" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_27: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="297" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_28: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="306" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_29: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="315" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_30: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="324" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_31: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="333" y="114" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^6_32: 6 dark orbits, 0 deep, aoki87</title></rect>
+<rect x="342" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_33: 6 dark orbits, 1 deep, prior</title></rect>
+<rect x="351" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_34: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="360" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_35: 1 dark orbits, 1 deep, prior</title></rect>
+<rect x="369" y="114" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^6_36: 110 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="378" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_37: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="387" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_38: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="396" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_39: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="405" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_40: 9 dark orbits, 9 deep, aoki00</title></rect>
+<rect x="414" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_41: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="423" y="114" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^6_42: 6 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="432" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_43: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="441" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_44: 24 dark orbits, 7 deep, uncovered</title></rect>
+<rect x="450" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_45: 12 dark orbits, 3 deep, aoki00</title></rect>
+<rect x="459" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_46: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="468" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_47: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="477" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_48: 222 dark orbits, 11 deep, aoki00</title></rect>
+<rect x="486" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_49: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="495" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_50: 104 dark orbits, 34 deep, aoki00</title></rect>
+<rect x="504" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_51: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="503" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="513" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_52: 28 dark orbits, 8 deep, uncovered</title></rect>
+<rect x="522" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_53: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="531" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_54: 603 dark orbits, 24 deep, aoki00</title></rect>
+<rect x="540" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_55: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="549" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_56: 139 dark orbits, 8 deep, aoki00</title></rect>
+<rect x="558" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_57: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="567" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_58: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="576" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_59: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="585" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_60: 86 dark orbits, 1 deep, aoki00</title></rect>
+<rect x="594" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_61: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="603" y="114" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^6_62: 10 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="612" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_63: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="621" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_64: 24 dark orbits, 1 deep, aoki87</title></rect>
+<rect x="630" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_65: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="629" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="639" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_66: 920 dark orbits, 127 deep, uncovered</title></rect>
+<rect x="648" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_67: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="657" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_68: 24 dark orbits, 1 deep, uncovered</title></rect>
+<rect x="666" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_69: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="665" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="675" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_70: 262 dark orbits, 118 deep, uncovered</title></rect>
+<rect x="684" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_71: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="693" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_72: 1052 dark orbits, 64 deep, aoki00</title></rect>
+<rect x="702" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_73: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="711" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_74: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="720" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_75: 1 dark orbits, 1 deep, aoki00</title></rect>
+<rect x="729" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_76: 30 dark orbits, 1 deep, uncovered</title></rect>
+<rect x="738" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_77: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="737" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="747" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_78: 1875 dark orbits, 201 deep, uncovered</title></rect>
+<rect x="756" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_79: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="765" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_80: 98 dark orbits, 29 deep, aoki00</title></rect>
+<rect x="774" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_81: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="783" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_82: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="792" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_83: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="801" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_84: 953 dark orbits, 39 deep, aoki00</title></rect>
+<rect x="810" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_85: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="809" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="819" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_86: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="828" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_87: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="827" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="837" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_88: 63 dark orbits, 14 deep, uncovered</title></rect>
+<rect x="846" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_89: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="855" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_90: 1492 dark orbits, 262 deep, aoki00</title></rect>
+<rect x="864" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_91: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="863" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="873" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_92: 36 dark orbits, 1 deep, uncovered</title></rect>
+<rect x="882" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_93: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="881" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="891" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_94: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="900" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_95: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="899" y="112" width="9" height="26" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<rect x="909" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_96: 1272 dark orbits, 85 deep, aoki00</title></rect>
+<rect x="918" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_97: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="927" y="114" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^6_98: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="936" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_99: 11 dark orbits, 1 deep, lifted</title></rect>
+<rect x="945" y="114" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^6_100: 262 dark orbits, 104 deep, aoki00</title></rect>
+<text x="8" y="157" fill="#e8c79a">n = 8</text>
+<rect x="63" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_2: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="72" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_3: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="81" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_4: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="90" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_5: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="99" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_6: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="108" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_7: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="117" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_8: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="126" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_9: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="135" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_10: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="144" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_11: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="153" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_12: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="162" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_13: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="171" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_14: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="180" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_15: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="189" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_16: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="198" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_17: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="207" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_18: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="216" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_19: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="225" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_20: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="234" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_21: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="243" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_22: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="252" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_23: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="261" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_24: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="270" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_25: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="279" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_26: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="288" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_27: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="297" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_28: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="306" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_29: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="315" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_30: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="324" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_31: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="333" y="142" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^8_32: 33 dark orbits, 0 deep, aoki87</title></rect>
+<rect x="342" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_33: 63 dark orbits, 13 deep, prior</title></rect>
+<rect x="351" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_34: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="360" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_35: 18 dark orbits, 18 deep, prior</title></rect>
+<rect x="369" y="142" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^8_36: 744 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="378" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_37: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="387" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_38: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="396" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_39: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="405" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_40: 149 dark orbits, 149 deep, aoki00</title></rect>
+<rect x="414" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_41: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="423" y="142" width="7" height="22" rx="1.5" fill="#e24d8b"><title>X^8_42: 24 dark orbits, 0 deep, aoki00</title></rect>
+<rect x="432" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_43: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="441" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_44: 343 dark orbits, 187 deep, uncovered</title></rect>
+<rect x="450" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_45: 186 dark orbits, 71 deep, aoki00</title></rect>
+<rect x="459" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_46: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="468" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_47: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="477" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_48: 2824 dark orbits, 219 deep, aoki00</title></rect>
+<rect x="486" y="142" width="7" height="22" rx="1.5" fill="#2a2016"><title>X^8_49: 0 dark orbits, 0 deep, classical</title></rect>
+<rect x="495" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_50: 2325 dark orbits, 816 deep, aoki00</title></rect>
+<rect x="504" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_51: 1 dark orbits, 1 deep, uncovered</title></rect>
+<rect x="513" y="142" width="7" height="22" rx="1.5" fill="#9887ef"><title>X^8_52: 500 dark orbits, 272 deep, uncovered</title></rect>
+<rect x="522" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="531" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="540" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="549" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="558" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="567" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="576" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="585" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="594" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="603" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="612" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="621" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="630" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="639" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="648" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="657" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="666" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="675" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="684" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="693" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="702" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="711" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="720" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="729" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="738" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="747" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="756" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="765" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="774" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="783" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="792" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="801" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="810" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="819" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="828" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="837" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="846" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="855" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="864" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="873" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="882" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="891" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="900" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="909" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="918" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="927" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="936" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<rect x="945" y="142" width="7" height="22" fill="none" stroke="#2a2016" stroke-dasharray="1 2"/>
+<text x="138.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">10</text>
+<text x="228.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">20</text>
+<text x="318.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">30</text>
+<text x="408.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">40</text>
+<text x="498.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">50</text>
+<text x="588.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">60</text>
+<text x="678.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">70</text>
+<text x="768.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">80</text>
+<text x="858.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">90</text>
+<text x="948.5" y="182" fill="#9a7f5e" text-anchor="middle" font-size="11">100</text>
+<text x="507.5" y="198" fill="#9a7f5e" text-anchor="middle" font-size="11">degree m</text>
+<rect x="62" y="212" width="12" height="12" rx="2" fill="#2a2016"/>
+<text x="80" y="222" fill="#e8c79a">no dark classes</text>
+<rect x="212" y="212" width="12" height="12" rx="2" fill="#e24d8b"/>
+<text x="230" y="222" fill="#e8c79a">dark: no classical carrier</text>
+<rect x="442" y="212" width="12" height="12" rx="2" fill="#9887ef"/>
+<text x="460" y="222" fill="#e8c79a">deep: dark even granting Kang 2016</text>
+<rect x="62" y="234" width="12" height="12" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/>
+<text x="80" y="244" fill="#e8c79a">Hodge conjecture holds here, and we found no published statement of it</text>
+<rect x="622" y="234" width="12" height="12" fill="none" stroke="#9a7f5e" stroke-dasharray="1 2"/>
+<text x="640" y="244" fill="#e8c79a">not computed</text>
+</svg>

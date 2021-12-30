@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this census or its data, please cite it as below."
+title: "Sepia: dark charges on Fermat varieties"
+abstract: "The Hodge conjecture read as a completeness hypothesis for branes, with a census of Hodge classes on Fermat varieties sorted by the classical construction that carries them."
+authors:
+  - family-names: Haimerl
+    given-names: Jason
+version: 0.1.0
+date-released: 2021-12-30
+license: MIT
+keywords:
+  - Hodge conjecture
+  - Fermat varieties
+  - algebraic cycles
+  - completeness hypothesis
+  - D-branes

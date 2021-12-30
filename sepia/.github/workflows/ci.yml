@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the selftest
+        run: make test
+      - name: Browser engine matches the C engine
+        run: node tools/crosscheck.js
+      - name: Spot-check the headline results
+        run: |
+          ./sepia census 51 6 | tail -n 1 | grep -q 'classical$'
+          ./sepia dark 8 51 | grep -q '1,4,7,19,24,34,37,40,43,46'
+      - name: Figures are up to date
+        run: make figures && git diff --exit-code figures/
